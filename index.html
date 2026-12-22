@@ -3,72 +3,1674 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iPad 外接键盘快捷键</title>
+<title>iPad 外接键盘快捷键 · 可视化速查与记忆练习</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='7' width='28' height='18' rx='4' fill='%231668dc'/%3E%3Crect x='6' y='11' width='4' height='4' rx='1' fill='%23fff'/%3E%3Crect x='12' y='11' width='4' height='4' rx='1' fill='%23fff'/%3E%3Crect x='18' y='11' width='4' height='4' rx='1' fill='%23fff'/%3E%3Crect x='24' y='11' width='2' height='4' rx='1' fill='%23fff'/%3E%3Crect x='6' y='17' width='20' height='4' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="description" content="交互式 iPad 外接键盘快捷键可视化速查表，键帽直显中文功能、记忆口诀、窗口分屏图示与交互式记忆练习，基于 Apple 官方支持文档核对。">
 <style>
-:root { color-scheme: light; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7; --bg:#f5f5f7; --card:#fff; --target:#0a66c2; --mod:#e8f1fb; }
+:root {
+  color-scheme: light;
+  --bg: hsl(220, 16%, 95%);
+  --surface: #ffffff;
+  --chassis: linear-gradient(180deg, hsl(220, 10%, 91%) 0%, hsl(220, 9%, 85%) 100%);
+  --chassis-well: hsl(220, 10%, 79%);
+  --ink: hsl(220, 16%, 12%);
+  --ink-secondary: hsl(220, 8%, 38%);
+  --ink-muted: hsl(220, 7%, 50%);
+  --line: hsl(220, 12%, 86%);
+  --line-strong: hsl(220, 10%, 74%);
+  --key-bg: #ffffff;
+  --key-bg-special: hsl(220, 12%, 96%);
+  --key-lip: hsl(220, 10%, 72%);
+  --key-ink: hsl(220, 15%, 16%);
+  --accent: hsl(214, 82%, 46%);
+  --accent-soft: hsl(214, 88%, 94%);
+  --accent-border: hsl(214, 72%, 70%);
+  --accent-dark: hsl(214, 82%, 34%);
+  --good: hsl(154, 62%, 36%);
+  --good-soft: hsl(152, 65%, 93%);
+  --warn: hsl(28, 86%, 44%);
+  --warn-soft: hsl(34, 92%, 93%);
+  --bad: hsl(4, 74%, 48%);
+  --bad-soft: hsl(4, 86%, 94%);
+  --radius-xl: 20px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px -10px rgba(15, 23, 42, .08);
+  --shadow-chassis: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 4px rgba(0,0,0,.06), 0 12px 32px -12px rgba(15, 23, 42, .16);
+}
+
+/* Layer accent themes */
+[data-theme="globe"] { --accent: hsl(214, 82%, 46%); --accent-soft: hsl(214, 88%, 94%); --accent-border: hsl(214, 72%, 70%); --accent-dark: hsl(214, 82%, 34%); }
+[data-theme="globe-shift"] { --accent: hsl(204, 78%, 42%); --accent-soft: hsl(204, 86%, 93%); --accent-border: hsl(204, 66%, 66%); --accent-dark: hsl(204, 78%, 30%); }
+[data-theme="command"] { --accent: hsl(194, 76%, 36%); --accent-soft: hsl(194, 70%, 93%); --accent-border: hsl(194, 58%, 62%); --accent-dark: hsl(194, 76%, 26%); }
+[data-theme="command-shift"] { --accent: hsl(28, 84%, 44%); --accent-soft: hsl(34, 92%, 93%); --accent-border: hsl(30, 74%, 66%); --accent-dark: hsl(24, 84%, 33%); }
+[data-theme="other-command"] { --accent: hsl(224, 58%, 46%); --accent-soft: hsl(224, 74%, 94%); --accent-border: hsl(224, 56%, 72%); --accent-dark: hsl(224, 58%, 34%); }
+[data-theme="window"] { --accent: hsl(158, 60%, 34%); --accent-soft: hsl(156, 60%, 92%); --accent-border: hsl(158, 48%, 60%); --accent-dark: hsl(158, 60%, 24%); }
+[data-theme="fka"] { --accent: hsl(340, 56%, 44%); --accent-soft: hsl(340, 72%, 94%); --accent-border: hsl(340, 52%, 70%); --accent-dark: hsl(340, 56%, 33%); }
+
 * { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC",sans-serif; }
-main { max-width:1180px; margin:auto; padding:28px 20px 40px; }
-h1 { font-size:28px; font-weight:650; margin:0 0 6px; }
-p { margin:0; color:var(--muted); }
-.note { margin-top:8px; }
-nav { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 16px; }
-button { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:7px 12px; font:inherit; cursor:pointer; }
-button.active { background:var(--target); border-color:var(--target); color:#fff; }
-.layout { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr); gap:18px; align-items:start; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
-svg { width:100%; height:auto; display:block; }
-.frame { background:#fbfbfd; border:1px solid #ececf1; border-radius:12px; padding:8px; }
-.key rect { fill:#fff; stroke:#c7c7cc; stroke-width:1; }
-.key text { fill:#1d1d1f; font-size:11px; text-anchor:middle; dominant-baseline:middle; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-.key text.small { font-size:10px; }
-.key.modifier rect { fill:var(--mod); stroke:#8eb4dc; }
-.key.target rect { fill:var(--target); stroke:#084e96; }
-.key.target text, .key.target circle { fill:#fff; stroke:#fff; }
-ul { list-style:none; padding:0; margin:0; }
-li { display:grid; grid-template-columns:minmax(190px,max-content) 1fr; gap:12px; padding:8px 0; border-bottom:1px solid #eee; }
-li:last-child { border-bottom:0; }
-b { font-weight:620; white-space:nowrap; }
-footer { margin-top:16px; color:var(--muted); font-size:13px; }
-a { color:var(--target); }
-@media (max-width:860px) { .layout { grid-template-columns:1fr; } li { grid-template-columns:1fr; gap:2px; } }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 18px 40px;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+.brand h1 {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.2;
+}
+.brand p {
+  margin: 4px 0 0;
+  color: var(--ink-secondary);
+  font-size: 13px;
+}
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  background: hsl(220, 12%, 88%);
+  border-radius: 999px;
+  gap: 2px;
+}
+.segmented button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 560;
+  padding: 5px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+  white-space: nowrap;
+}
+.segmented button.active {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+
+/* Controls Row: Layer tabs + Search */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin-bottom: 14px;
+}
+.layer-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+.layer-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: all .15s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,.03);
+}
+.layer-tab:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+.layer-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 3px 10px -2px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.layer-tab .sym {
+  font-size: 12px;
+  opacity: .88;
+  font-weight: 600;
+}
+.layer-tab .cnt {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: hsl(220, 14%, 93%);
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.layer-tab.active .cnt {
+  background: rgba(255,255,255,.22);
+  color: #fff;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 0 1 230px;
+  min-width: 190px;
+}
+.search-wrap input {
+  width: 100%;
+  height: 35px;
+  padding: 0 30px 0 32px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.search-wrap input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-muted);
+  pointer-events: none;
+  font-size: 13px;
+}
+.search-clear {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  padding: 2px 5px;
+  display: none;
+}
+.search-clear.visible { display: block; }
+
+/* Keyboard Chassis */
+.keyboard-stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 14px;
+}
+.stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.stage-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.swatch i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.swatch i.sw-mod { background: var(--accent-soft); border: 1px solid var(--accent-border); }
+.swatch i.sw-act { background: var(--accent); border: 1px solid var(--accent-dark); }
+.swatch i.sw-cur { background: #fff; border: 2px solid var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+.layer-desc {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+.layer-desc strong { color: var(--ink); font-weight: 600; }
+
+.kb-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.kb-chassis {
+  min-width: 720px;
+  background: var(--chassis);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: var(--shadow-chassis);
+  border: 1px solid hsl(220, 8%, 78%);
+}
+.kb-well {
+  background: var(--chassis-well);
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.16);
+}
+.kb-row {
+  display: grid;
+  grid-template-columns: repeat(60, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.key {
+  grid-column: span var(--span, 4);
+  height: 54px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid hsl(220, 10%, 76%);
+  border-bottom-width: 1px;
+  border-radius: 7px;
+  background: var(--key-bg);
+  color: var(--key-ink);
+  box-shadow: 0 2px 0 var(--key-lip), 0 1px 2px rgba(0,0,0,.06);
+  padding: 4px 3px 3px;
+  cursor: default;
+  user-select: none;
+  font: inherit;
+  transition: transform .1s ease, box-shadow .1s ease, background .14s ease, border-color .14s ease, opacity .14s ease, color .14s ease;
+}
+.key.fn-row {
+  height: 36px;
+}
+.key.arrow-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+.key.arrow-stack .key {
+  height: auto;
+  min-height: 0;
+  padding: 1px 2px;
+  gap: 0;
+  border-radius: 6px;
+}
+.key .k-sym {
+  font-size: 10px;
+  color: var(--ink-muted);
+  line-height: 1;
+}
+.key .k-cap {
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.key.is-wide .k-cap {
+  font-size: 11px;
+  font-weight: 520;
+}
+.key.is-corner .k-cap {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.key .k-action {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.1;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 2px;
+}
+.key.no-corner .k-action {
+  margin-top: 1px;
+}
+.key .k-mod-tag {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: .85;
+  letter-spacing: -0.02em;
+}
+.key.is-arrow .k-cap {
+  font-size: 12px;
+  line-height: 1;
+}
+.key.is-arrow .k-action {
+  margin-top: 0;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+/* Key states */
+.key.clickable { cursor: pointer; }
+.key.clickable:hover {
+  transform: translateY(-1px);
+  z-index: 2;
+}
+.key.is-mod-key {
+  background: var(--key-bg-special);
+  color: var(--ink-secondary);
+}
+.key.is-mod-key.clickable:hover {
+  border-color: var(--accent-border);
+  color: var(--ink);
+}
+
+.key.state-mod {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-dark);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 45%, #fff), 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.key.state-mod .k-sym, .key.state-mod .k-cap {
+  color: var(--accent-dark);
+  font-weight: 650;
+}
+
+.key.state-target {
+  background: var(--accent);
+  border-color: var(--accent-dark);
+  color: #fff;
+  box-shadow: 0 2px 0 var(--accent-dark), 0 4px 10px -2px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.key.state-target .k-cap,
+.key.state-target .k-sym,
+.key.state-target .k-action,
+.key.state-target .k-mod-tag {
+  color: #fff;
+}
+
+.key.state-focused {
+  background: var(--accent-dark);
+  border-color: var(--ink);
+  color: #fff;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ink), 0 0 0 3px var(--accent-soft);
+  z-index: 3;
+}
+.key.state-focused .k-cap,
+.key.state-focused .k-sym,
+.key.state-focused .k-action,
+.key.state-focused .k-mod-tag {
+  color: #fff;
+}
+
+.key.state-dim {
+  opacity: 0.34;
+}
+
+/* Quiz key feedback */
+.key.quiz-correct {
+  background: var(--good);
+  border-color: hsl(154, 62%, 24%);
+  color: #fff;
+  box-shadow: 0 2px 0 hsl(154, 62%, 24%), 0 0 0 3px var(--good-soft);
+}
+.key.quiz-correct .k-cap, .key.quiz-correct .k-sym, .key.quiz-correct .k-action { color: #fff; }
+.key.quiz-wrong {
+  background: var(--bad-soft);
+  border-color: var(--bad);
+  color: var(--bad);
+  animation: shake .28s ease;
+}
+.key.quiz-hint {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: hsl(24, 80%, 30%);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--warn) 55%, #fff), 0 0 0 3px var(--warn-soft);
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+/* Spotlight Detail Bar */
+.spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 20px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 13px 16px;
+  background: hsl(220, 20%, 97.5%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  min-height: 68px;
+}
+.spot-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  min-width: 0;
+}
+.chord {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid hsl(220, 10%, 76%);
+  box-shadow: 0 2px 0 hsl(220, 10%, 82%);
+  white-space: nowrap;
+}
+kbd.is-mod {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-dark);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 30%, #fff);
+}
+kbd.is-target {
+  background: var(--accent);
+  border-color: var(--accent-dark);
+  color: #fff;
+  box-shadow: 0 2px 0 var(--accent-dark);
+}
+.plus {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.spot-text {
+  min-width: 0;
+}
+.spot-title {
+  font-size: 15px;
+  font-weight: 680;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.spot-sub {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: hsl(220, 14%, 92%);
+  color: var(--ink-secondary);
+}
+.badge.hook {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+.badge.req {
+  background: var(--warn-soft);
+  color: hsl(24, 80%, 30%);
+}
+.badge.done {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+/* Mini iPad window snap preview */
+.snap-preview {
+  width: 96px;
+  height: 66px;
+  border-radius: 8px;
+  background: hsl(220, 14%, 18%);
+  padding: 4px;
+  display: flex;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.snap-screen {
+  position: relative;
+  flex: 1;
+  border-radius: 5px;
+  background: hsl(212, 32%, 90%);
+  overflow: hidden;
+}
+.snap-win {
+  position: absolute;
+  background: var(--accent);
+  border-radius: 3px;
+  border: 1px solid #fff;
+  transition: all .22s cubic-bezier(.2,.8,.2,1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+.snap-win.left   { inset: 3px 51% 3px 3px; }
+.snap-win.right  { inset: 3px 3px 3px 51%; }
+.snap-win.top    { inset: 3px 3px 51% 3px; }
+.snap-win.bottom { inset: 51% 3px 3px 3px; }
+.snap-win.full   { inset: 3px; opacity: .28; }
+
+/* Quiz Panel */
+.quiz-panel {
+  display: none;
+  margin-bottom: 14px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+.quiz-panel.active { display: block; }
+.quiz-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.quiz-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.quiz-stats strong { color: var(--ink); }
+.quiz-question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+.quiz-prompt-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.quiz-prompt-text {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.quiz-prompt-meta {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 560;
+  cursor: pointer;
+  transition: all .14s ease;
+}
+.btn:hover { border-color: var(--line-strong); background: hsl(220, 14%, 98%); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.quiz-feedback {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  display: none;
+}
+.quiz-feedback.show { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.quiz-feedback.ok { background: var(--good-soft); color: hsl(154, 62%, 22%); }
+.quiz-feedback.err { background: var(--bad-soft); color: hsl(4, 70%, 34%); }
+.quiz-feedback.hint { background: var(--warn-soft); color: hsl(26, 78%, 26%); }
+
+/* Shortcut Cards Section */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin: 18px 2px 10px;
+}
+.section-head h2 {
+  font-size: 15px;
+  font-weight: 680;
+  margin: 0;
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .14s ease;
+}
+.chip:hover { color: var(--ink); border-color: var(--line-strong); }
+.chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 10px;
+}
+.sc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: border-color .14s ease, box-shadow .14s ease, transform .12s ease;
+  box-shadow: 0 1px 2px rgba(15,23,42,.03);
+}
+.sc-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px -6px rgba(15,23,42,.12);
+}
+.sc-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.sc-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sc-card .chord kbd {
+  height: 23px;
+  min-width: 24px;
+  font-size: 11.5px;
+  padding: 0 6px;
+}
+.sc-action {
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.sc-hook {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 28px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  color: var(--ink-secondary);
+}
+
+/* Footer */
+footer {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+footer p { margin: 0; }
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+@media (max-width: 680px) {
+  .app { padding: 14px 12px 32px; }
+  .spotlight { grid-template-columns: 1fr; }
+  .snap-preview { display: none; }
+  .keyboard-stage { padding: 12px 10px; }
+  .search-wrap { flex: 1 1 100%; }
+}
 </style>
 </head>
-<body>
-<main>
-<h1>iPad 外接键盘快捷键</h1>
-<p>只显示当前修饰键层。蓝色键是动作键，浅蓝键是需要按住的修饰键。</p>
-<p class="note">第三方键盘用 Fn 代替 Globe。窗口类快捷键需要 iPadOS 26 或更新版本，并开启窗口化 App 或台前调度。</p>
-<nav id="layers"><button class="active" data-layer="globe">Globe</button>
-<button class="" data-layer="globe-shift">Globe-Shift</button>
-<button class="" data-layer="command">Command</button>
-<button class="" data-layer="command-shift">Command-Shift</button>
-<button class="" data-layer="other-command">其他 Command 组合</button>
-<button class="" data-layer="window">窗口方向键</button>
-<button class="" data-layer="fka">完整键盘访问</button></nav>
-<div class="layout">
-<section class="card frame" id="board"></section>
-<section class="card"><ul id="legend"></ul></section>
-</div>
-<footer>
-<p>未收录：Command-Shift-5、区域截图、录屏快捷键。Apple 支持文档未记录这些 iPad 快捷键。</p>
-<p>来源：<a href="https://support.apple.com/en-us/102393">键盘快捷键总表</a>、<a href="https://support.apple.com/en-us/125309">iPadOS 26 多任务</a>、<a href="https://support.apple.com/guide/ipad/use-quick-notes-ipad5d91fd88/ipados">Quick Note</a>、<a href="https://support.apple.com/guide/ipad/control-ipad-with-an-external-keyboard-ipad5f765d6f/ipados">完整键盘访问</a>。核对日期：2026-10-03。</p>
-</footer>
+<body data-theme="globe">
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>iPad 外接键盘快捷键</h1>
+      <p>键帽直接标注功能，悬停或点击双向联动，搭配记忆口诀与练习模式。</p>
+    </div>
+    <div class="header-controls">
+      <div class="segmented" role="tablist" aria-label="视图模式">
+        <button id="mode-explore" class="active" role="tab" aria-selected="true">键位图</button>
+        <button id="mode-quiz" role="tab" aria-selected="false">练一练</button>
+      </div>
+      <div class="segmented" role="group" aria-label="修饰键标签">
+        <button id="label-globe" class="active" title="Apple 妙控键盘标签">🌐 Globe</button>
+        <button id="label-fn" title="第三方键盘标签">Fn</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quiz Panel -->
+  <section class="quiz-panel" id="quiz-panel" aria-live="polite">
+    <div class="quiz-top">
+      <div class="layer-tabs" id="quiz-scope-tabs" style="margin:0;"></div>
+      <div class="quiz-stats">
+        <span>已掌握 <strong id="q-mastered">0</strong>/<span id="q-total">0</span></span>
+        <span>连胜 <strong id="q-streak">0</strong></span>
+      </div>
+    </div>
+    <div class="quiz-question">
+      <div>
+        <div class="quiz-prompt-label">请直接点击键盘上的目标按键（或在实体键盘按下对应按键）</div>
+        <div class="quiz-prompt-text" id="q-prompt">显示或隐藏程序坞</div>
+        <div class="quiz-prompt-meta" id="q-meta"></div>
+      </div>
+      <div class="quiz-actions">
+        <button class="btn" id="q-hint">显示提示</button>
+        <button class="btn primary" id="q-next">下一题</button>
+      </div>
+    </div>
+    <div class="quiz-feedback" id="q-feedback"></div>
+  </section>
+
+  <!-- Controls Bar (Explore mode) -->
+  <div class="controls-bar" id="controls-bar">
+    <nav class="layer-tabs" id="layer-tabs" aria-label="快捷键分组"></nav>
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="搜索功能或按键…" aria-label="搜索快捷键">
+      <button id="search-clear" class="search-clear" aria-label="清除搜索">×</button>
+    </div>
+  </div>
+
+  <!-- Interactive Magic Keyboard Stage -->
+  <section class="keyboard-stage" aria-label="交互式 iPad 外接键盘">
+    <div class="stage-meta">
+      <div class="layer-desc" id="layer-desc"></div>
+      <div class="stage-hint" id="stage-hint">
+        <span class="swatch"><i class="sw-mod"></i>按住的修饰键</span>
+        <span class="swatch"><i class="sw-act"></i>动作键（悬停查看）</span>
+        <span class="swatch"><i class="sw-cur"></i>点击键盘修饰键可切层</span>
+      </div>
+    </div>
+    <div class="kb-scroll">
+      <div class="kb-chassis">
+        <div class="kb-well" id="keyboard" role="group" aria-label="iPad 外接键盘键位图"></div>
+      </div>
+    </div>
+    <div class="spotlight" id="spotlight" aria-live="polite">
+      <div class="spot-main" id="spot-main"></div>
+      <div class="snap-preview" id="snap-preview" style="display:none;" aria-hidden="true">
+        <div class="snap-screen"><div class="snap-win left" id="snap-win"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shortcut Reference Grid -->
+  <section id="list-section">
+    <div class="section-head">
+      <h2 id="list-title">当前层快捷键</h2>
+      <div class="filter-chips" id="cat-chips"></div>
+    </div>
+    <div class="shortcut-grid" id="shortcut-grid"></div>
+  </section>
+
+  <footer>
+    <p>第三方键盘用 <strong>Fn</strong> 代替 <strong>Globe</strong>。窗口类快捷键需要 <strong>iPadOS 26</strong> 或更新版本，并开启窗口化 App 或台前调度。</p>
+    <p>未收录：Command-Shift-5、区域截图、录屏快捷键。Apple 支持文档未记录这些 iPad 快捷键。</p>
+    <p>来源：<a href="https://support.apple.com/en-us/102393" target="_blank" rel="noopener">键盘快捷键总表</a>、<a href="https://support.apple.com/en-us/125309" target="_blank" rel="noopener">iPadOS 26 多任务</a>、<a href="https://support.apple.com/guide/ipad/use-quick-notes-ipad5d91fd88/ipados" target="_blank" rel="noopener">Quick Note</a>、<a href="https://support.apple.com/guide/ipad/control-ipad-with-an-external-keyboard-ipad5f765d6f/ipados" target="_blank" rel="noopener">完整键盘访问</a>。核对日期：2026-10-03。</p>
+  </footer>
 </main>
+
 <script>
-const DATA = {"globe": {"svg": "<g class=\"key idle\" data-key=\"esc\">\n<rect x=\"16\" y=\"16\" width=\"42\" height=\"30\" rx=\"5\"/>\n<text x=\"37.0\" y=\"32.0\">esc</text>\n</g>\n<g class=\"key idle\" data-key=\"f1\">\n<rect x=\"70\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"85.0\" y=\"32.0\">F1</text>\n</g>\n<g class=\"key idle\" data-key=\"f2\">\n<rect x=\"104\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"119.0\" y=\"32.0\">F2</text>\n</g>\n<g class=\"key idle\" data-key=\"f3\">\n<rect x=\"138\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"153.0\" y=\"32.0\">F3</text>\n</g>\n<g class=\"key idle\" data-key=\"f4\">\n<rect x=\"172\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"187.0\" y=\"32.0\">F4</text>\n</g>\n<g class=\"key idle\" data-key=\"f5\">\n<rect x=\"224\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"239.0\" y=\"32.0\">F5</text>\n</g>\n<g class=\"key idle\" data-key=\"f6\">\n<rect x=\"258\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"273.0\" y=\"32.0\">F6</text>\n</g>\n<g class=\"key idle\" data-key=\"f7\">\n<rect x=\"292\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"307.0\" y=\"32.0\">F7</text>\n</g>\n<g class=\"key idle\" data-key=\"f8\">\n<rect x=\"326\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"341.0\" y=\"32.0\">F8</text>\n</g>\n<g class=\"key idle\" data-key=\"f9\">\n<rect x=\"378\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"393.0\" y=\"32.0\">F9</text>\n</g>\n<g class=\"key idle\" data-key=\"f10\">\n<rect x=\"412\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"427.0\" y=\"32.0\">F10</text>\n</g>\n<g class=\"key idle\" data-key=\"f11\">\n<rect x=\"446\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"461.0\" y=\"32.0\">F11</text>\n</g>\n<g class=\"key idle\" data-key=\"f12\">\n<rect x=\"480\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"495.0\" y=\"32.0\">F12</text>\n</g>\n<g class=\"key idle\" data-key=\"special\">\n<rect x=\"522\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key idle\" data-key=\"grave\">\n<rect x=\"16\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"66.0\">`</text>\n</g>\n<g class=\"key idle\" data-key=\"1\">\n<rect x=\"50\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"65.0\" y=\"66.0\">1</text>\n</g>\n<g class=\"key idle\" data-key=\"2\">\n<rect x=\"84\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"99.0\" y=\"66.0\">2</text>\n</g>\n<g class=\"key idle\" data-key=\"3\">\n<rect x=\"118\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"133.0\" y=\"66.0\">3</text>\n</g>\n<g class=\"key idle\" data-key=\"4\">\n<rect x=\"152\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"167.0\" y=\"66.0\">4</text>\n</g>\n<g class=\"key idle\" data-key=\"5\">\n<rect x=\"186\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"201.0\" y=\"66.0\">5</text>\n</g>\n<g class=\"key idle\" data-key=\"6\">\n<rect x=\"220\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"235.0\" y=\"66.0\">6</text>\n</g>\n<g class=\"key idle\" data-key=\"7\">\n<rect x=\"254\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"269.0\" y=\"66.0\">7</text>\n</g>\n<g class=\"key idle\" data-key=\"8\">\n<rect x=\"288\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"303.0\" y=\"66.0\">8</text>\n</g>\n<g class=\"key idle\" data-key=\"9\">\n<rect x=\"322\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"337.0\" y=\"66.0\">9</text>\n</g>\n<g class=\"key idle\" data-key=\"0\">\n<rect x=\"356\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"371.0\" y=\"66.0\">0</text>\n</g>\n<g class=\"key idle\" data-key=\"minus\">\n<rect x=\"390\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"405.0\" y=\"66.0\">-</text>\n</g>\n<g class=\"key idle\" data-key=\"equal\">\n<rect x=\"424\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"439.0\" y=\"66.0\">=</text>\n</g>\n<g class=\"key idle\" data-key=\"backspace\">\n<rect x=\"458\" y=\"50\" width=\"64\" height=\"30\" rx=\"5\"/>\n<text x=\"490.0\" y=\"66.0\">delete</text>\n</g>\n<g class=\"key idle\" data-key=\"tab\">\n<rect x=\"16\" y=\"84\" width=\"48\" height=\"30\" rx=\"5\"/>\n<text x=\"40.0\" y=\"100.0\">tab</text>\n</g>\n<g class=\"key target\" data-key=\"Q\">\n<rect x=\"68\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"83.0\" y=\"100.0\">Q</text>\n<circle cx=\"92\" cy=\"90\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"W\">\n<rect x=\"102\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"117.0\" y=\"100.0\">W</text>\n</g>\n<g class=\"key idle\" data-key=\"E\">\n<rect x=\"136\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"151.0\" y=\"100.0\">E</text>\n</g>\n<g class=\"key idle\" data-key=\"R\">\n<rect x=\"170\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"185.0\" y=\"100.0\">R</text>\n</g>\n<g class=\"key idle\" data-key=\"T\">\n<rect x=\"204\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"219.0\" y=\"100.0\">T</text>\n</g>\n<g class=\"key idle\" data-key=\"Y\">\n<rect x=\"238\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"253.0\" y=\"100.0\">Y</text>\n</g>\n<g class=\"key idle\" data-key=\"U\">\n<rect x=\"272\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"287.0\" y=\"100.0\">U</text>\n</g>\n<g class=\"key idle\" data-key=\"I\">\n<rect x=\"306\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"321.0\" y=\"100.0\">I</text>\n</g>\n<g class=\"key idle\" data-key=\"O\">\n<rect x=\"340\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"355.0\" y=\"100.0\">O</text>\n</g>\n<g class=\"key idle\" data-key=\"P\">\n<rect x=\"374\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"389.0\" y=\"100.0\">P</text>\n</g>\n<g class=\"key idle\" data-key=\"lbrack\">\n<rect x=\"408\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"423.0\" y=\"100.0\">[</text>\n</g>\n<g class=\"key idle\" data-key=\"rbrack\">\n<rect x=\"442\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"457.0\" y=\"100.0\">]</text>\n</g>\n<g class=\"key idle\" data-key=\"backslash\">\n<rect x=\"476\" y=\"84\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"499.0\" y=\"100.0\">\\</text>\n</g>\n<g class=\"key idle\" data-key=\"caps\">\n<rect x=\"16\" y=\"118\" width=\"58\" height=\"30\" rx=\"5\"/>\n<text x=\"45.0\" y=\"134.0\">caps</text>\n</g>\n<g class=\"key target\" data-key=\"A\">\n<rect x=\"78\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"93.0\" y=\"134.0\">A</text>\n<circle cx=\"102\" cy=\"124\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"S\">\n<rect x=\"112\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"127.0\" y=\"134.0\">S</text>\n</g>\n<g class=\"key idle\" data-key=\"D\">\n<rect x=\"146\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"161.0\" y=\"134.0\">D</text>\n</g>\n<g class=\"key target\" data-key=\"F\">\n<rect x=\"180\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"195.0\" y=\"134.0\">F</text>\n<circle cx=\"204\" cy=\"124\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"G\">\n<rect x=\"214\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"229.0\" y=\"134.0\">G</text>\n</g>\n<g class=\"key target\" data-key=\"H\">\n<rect x=\"248\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"263.0\" y=\"134.0\">H</text>\n<circle cx=\"272\" cy=\"124\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"J\">\n<rect x=\"282\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"297.0\" y=\"134.0\">J</text>\n</g>\n<g class=\"key idle\" data-key=\"K\">\n<rect x=\"316\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"331.0\" y=\"134.0\">K</text>\n</g>\n<g class=\"key idle\" data-key=\"L\">\n<rect x=\"350\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"365.0\" y=\"134.0\">L</text>\n</g>\n<g class=\"key idle\" data-key=\"semi\">\n<rect x=\"384\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"399.0\" y=\"134.0\">;</text>\n</g>\n<g class=\"key idle\" data-key=\"quote\">\n<rect x=\"418\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"433.0\" y=\"134.0\">'</text>\n</g>\n<g class=\"key idle\" data-key=\"enter\">\n<rect x=\"452\" y=\"118\" width=\"72\" height=\"30\" rx=\"5\"/>\n<text x=\"488.0\" y=\"134.0\">return</text>\n</g>\n<g class=\"key idle\" data-key=\"shift-left\">\n<rect x=\"16\" y=\"152\" width=\"76\" height=\"30\" rx=\"5\"/>\n<text x=\"54.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key idle\" data-key=\"Z\">\n<rect x=\"96\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"168.0\">Z</text>\n</g>\n<g class=\"key idle\" data-key=\"X\">\n<rect x=\"130\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"145.0\" y=\"168.0\">X</text>\n</g>\n<g class=\"key target\" data-key=\"C\">\n<rect x=\"164\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"179.0\" y=\"168.0\">C</text>\n<circle cx=\"188\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"V\">\n<rect x=\"198\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"213.0\" y=\"168.0\">V</text>\n</g>\n<g class=\"key idle\" data-key=\"B\">\n<rect x=\"232\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"247.0\" y=\"168.0\">B</text>\n</g>\n<g class=\"key target\" data-key=\"N\">\n<rect x=\"266\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"281.0\" y=\"168.0\">N</text>\n<circle cx=\"290\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"M\">\n<rect x=\"300\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"315.0\" y=\"168.0\">M</text>\n<circle cx=\"324\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"comma\">\n<rect x=\"334\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"349.0\" y=\"168.0\">,</text>\n</g>\n<g class=\"key idle\" data-key=\"period\">\n<rect x=\"368\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"383.0\" y=\"168.0\">.</text>\n</g>\n<g class=\"key idle\" data-key=\"slash\">\n<rect x=\"402\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"417.0\" y=\"168.0\">/</text>\n</g>\n<g class=\"key idle\" data-key=\"shift-right\">\n<rect x=\"436\" y=\"152\" width=\"54\" height=\"30\" rx=\"5\"/>\n<text x=\"463.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key modifier\" data-key=\"fn\">\n<rect x=\"16\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"198\">fn</text>\n<text class=\"small\" x=\"31.0\" y=\"209\">🌐</text>\n</g>\n<g class=\"key idle\" data-key=\"control\">\n<rect x=\"50\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"69.0\" y=\"202.0\">control</text>\n</g>\n<g class=\"key idle\" data-key=\"option-left\">\n<rect x=\"92\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key idle\" data-key=\"command-left\">\n<rect x=\"134\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"157.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"space\">\n<rect x=\"184\" y=\"186\" width=\"214\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key idle\" data-key=\"command-right\">\n<rect x=\"402\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"425.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"option-right\">\n<rect x=\"452\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"471.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key idle\" data-key=\"Left\">\n<rect x=\"494\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"509.0\" y=\"202.0\">←</text>\n</g>\n<g class=\"key target\" data-key=\"Up\">\n<rect x=\"528\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"168.0\">↑</text>\n<circle cx=\"552\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"Down\">\n<rect x=\"528\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"202.0\">↓</text>\n</g>\n<g class=\"key idle\" data-key=\"Right\">\n<rect x=\"562\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"577.0\" y=\"202.0\">→</text>\n</g>", "legend": "<li><b>Globe + A</b><span>显示或隐藏程序坞</span></li>\n<li><b>Globe + C</b><span>控制中心</span></li>\n<li><b>Globe + F</b><span>进入或退出全屏</span></li>\n<li><b>Globe + H</b><span>主屏幕</span></li>\n<li><b>Globe + M</b><span>菜单栏</span></li>\n<li><b>Globe + N</b><span>锁屏</span></li>\n<li><b>Globe + Q</b><span>Quick Note</span></li>\n<li><b>Globe + Up</b><span>最近使用的 App</span></li>"}, "globe-shift": {"svg": "<g class=\"key idle\" data-key=\"esc\">\n<rect x=\"16\" y=\"16\" width=\"42\" height=\"30\" rx=\"5\"/>\n<text x=\"37.0\" y=\"32.0\">esc</text>\n</g>\n<g class=\"key idle\" data-key=\"f1\">\n<rect x=\"70\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"85.0\" y=\"32.0\">F1</text>\n</g>\n<g class=\"key idle\" data-key=\"f2\">\n<rect x=\"104\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"119.0\" y=\"32.0\">F2</text>\n</g>\n<g class=\"key idle\" data-key=\"f3\">\n<rect x=\"138\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"153.0\" y=\"32.0\">F3</text>\n</g>\n<g class=\"key idle\" data-key=\"f4\">\n<rect x=\"172\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"187.0\" y=\"32.0\">F4</text>\n</g>\n<g class=\"key idle\" data-key=\"f5\">\n<rect x=\"224\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"239.0\" y=\"32.0\">F5</text>\n</g>\n<g class=\"key idle\" data-key=\"f6\">\n<rect x=\"258\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"273.0\" y=\"32.0\">F6</text>\n</g>\n<g class=\"key idle\" data-key=\"f7\">\n<rect x=\"292\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"307.0\" y=\"32.0\">F7</text>\n</g>\n<g class=\"key idle\" data-key=\"f8\">\n<rect x=\"326\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"341.0\" y=\"32.0\">F8</text>\n</g>\n<g class=\"key idle\" data-key=\"f9\">\n<rect x=\"378\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"393.0\" y=\"32.0\">F9</text>\n</g>\n<g class=\"key idle\" data-key=\"f10\">\n<rect x=\"412\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"427.0\" y=\"32.0\">F10</text>\n</g>\n<g class=\"key idle\" data-key=\"f11\">\n<rect x=\"446\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"461.0\" y=\"32.0\">F11</text>\n</g>\n<g class=\"key idle\" data-key=\"f12\">\n<rect x=\"480\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"495.0\" y=\"32.0\">F12</text>\n</g>\n<g class=\"key idle\" data-key=\"special\">\n<rect x=\"522\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key idle\" data-key=\"grave\">\n<rect x=\"16\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"66.0\">`</text>\n</g>\n<g class=\"key idle\" data-key=\"1\">\n<rect x=\"50\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"65.0\" y=\"66.0\">1</text>\n</g>\n<g class=\"key idle\" data-key=\"2\">\n<rect x=\"84\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"99.0\" y=\"66.0\">2</text>\n</g>\n<g class=\"key idle\" data-key=\"3\">\n<rect x=\"118\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"133.0\" y=\"66.0\">3</text>\n</g>\n<g class=\"key idle\" data-key=\"4\">\n<rect x=\"152\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"167.0\" y=\"66.0\">4</text>\n</g>\n<g class=\"key idle\" data-key=\"5\">\n<rect x=\"186\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"201.0\" y=\"66.0\">5</text>\n</g>\n<g class=\"key idle\" data-key=\"6\">\n<rect x=\"220\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"235.0\" y=\"66.0\">6</text>\n</g>\n<g class=\"key idle\" data-key=\"7\">\n<rect x=\"254\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"269.0\" y=\"66.0\">7</text>\n</g>\n<g class=\"key idle\" data-key=\"8\">\n<rect x=\"288\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"303.0\" y=\"66.0\">8</text>\n</g>\n<g class=\"key idle\" data-key=\"9\">\n<rect x=\"322\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"337.0\" y=\"66.0\">9</text>\n</g>\n<g class=\"key idle\" data-key=\"0\">\n<rect x=\"356\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"371.0\" y=\"66.0\">0</text>\n</g>\n<g class=\"key idle\" data-key=\"minus\">\n<rect x=\"390\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"405.0\" y=\"66.0\">-</text>\n</g>\n<g class=\"key idle\" data-key=\"equal\">\n<rect x=\"424\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"439.0\" y=\"66.0\">=</text>\n</g>\n<g class=\"key idle\" data-key=\"backspace\">\n<rect x=\"458\" y=\"50\" width=\"64\" height=\"30\" rx=\"5\"/>\n<text x=\"490.0\" y=\"66.0\">delete</text>\n</g>\n<g class=\"key idle\" data-key=\"tab\">\n<rect x=\"16\" y=\"84\" width=\"48\" height=\"30\" rx=\"5\"/>\n<text x=\"40.0\" y=\"100.0\">tab</text>\n</g>\n<g class=\"key idle\" data-key=\"Q\">\n<rect x=\"68\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"83.0\" y=\"100.0\">Q</text>\n</g>\n<g class=\"key idle\" data-key=\"W\">\n<rect x=\"102\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"117.0\" y=\"100.0\">W</text>\n</g>\n<g class=\"key idle\" data-key=\"E\">\n<rect x=\"136\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"151.0\" y=\"100.0\">E</text>\n</g>\n<g class=\"key idle\" data-key=\"R\">\n<rect x=\"170\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"185.0\" y=\"100.0\">R</text>\n</g>\n<g class=\"key idle\" data-key=\"T\">\n<rect x=\"204\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"219.0\" y=\"100.0\">T</text>\n</g>\n<g class=\"key idle\" data-key=\"Y\">\n<rect x=\"238\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"253.0\" y=\"100.0\">Y</text>\n</g>\n<g class=\"key idle\" data-key=\"U\">\n<rect x=\"272\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"287.0\" y=\"100.0\">U</text>\n</g>\n<g class=\"key idle\" data-key=\"I\">\n<rect x=\"306\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"321.0\" y=\"100.0\">I</text>\n</g>\n<g class=\"key idle\" data-key=\"O\">\n<rect x=\"340\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"355.0\" y=\"100.0\">O</text>\n</g>\n<g class=\"key idle\" data-key=\"P\">\n<rect x=\"374\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"389.0\" y=\"100.0\">P</text>\n</g>\n<g class=\"key idle\" data-key=\"lbrack\">\n<rect x=\"408\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"423.0\" y=\"100.0\">[</text>\n</g>\n<g class=\"key idle\" data-key=\"rbrack\">\n<rect x=\"442\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"457.0\" y=\"100.0\">]</text>\n</g>\n<g class=\"key idle\" data-key=\"backslash\">\n<rect x=\"476\" y=\"84\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"499.0\" y=\"100.0\">\\</text>\n</g>\n<g class=\"key idle\" data-key=\"caps\">\n<rect x=\"16\" y=\"118\" width=\"58\" height=\"30\" rx=\"5\"/>\n<text x=\"45.0\" y=\"134.0\">caps</text>\n</g>\n<g class=\"key target\" data-key=\"A\">\n<rect x=\"78\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"93.0\" y=\"134.0\">A</text>\n<circle cx=\"102\" cy=\"124\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"S\">\n<rect x=\"112\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"127.0\" y=\"134.0\">S</text>\n</g>\n<g class=\"key idle\" data-key=\"D\">\n<rect x=\"146\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"161.0\" y=\"134.0\">D</text>\n</g>\n<g class=\"key idle\" data-key=\"F\">\n<rect x=\"180\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"195.0\" y=\"134.0\">F</text>\n</g>\n<g class=\"key idle\" data-key=\"G\">\n<rect x=\"214\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"229.0\" y=\"134.0\">G</text>\n</g>\n<g class=\"key idle\" data-key=\"H\">\n<rect x=\"248\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"263.0\" y=\"134.0\">H</text>\n</g>\n<g class=\"key idle\" data-key=\"J\">\n<rect x=\"282\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"297.0\" y=\"134.0\">J</text>\n</g>\n<g class=\"key idle\" data-key=\"K\">\n<rect x=\"316\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"331.0\" y=\"134.0\">K</text>\n</g>\n<g class=\"key idle\" data-key=\"L\">\n<rect x=\"350\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"365.0\" y=\"134.0\">L</text>\n</g>\n<g class=\"key idle\" data-key=\"semi\">\n<rect x=\"384\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"399.0\" y=\"134.0\">;</text>\n</g>\n<g class=\"key idle\" data-key=\"quote\">\n<rect x=\"418\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"433.0\" y=\"134.0\">'</text>\n</g>\n<g class=\"key idle\" data-key=\"enter\">\n<rect x=\"452\" y=\"118\" width=\"72\" height=\"30\" rx=\"5\"/>\n<text x=\"488.0\" y=\"134.0\">return</text>\n</g>\n<g class=\"key modifier\" data-key=\"shift-left\">\n<rect x=\"16\" y=\"152\" width=\"76\" height=\"30\" rx=\"5\"/>\n<text x=\"54.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key idle\" data-key=\"Z\">\n<rect x=\"96\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"168.0\">Z</text>\n</g>\n<g class=\"key idle\" data-key=\"X\">\n<rect x=\"130\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"145.0\" y=\"168.0\">X</text>\n</g>\n<g class=\"key idle\" data-key=\"C\">\n<rect x=\"164\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"179.0\" y=\"168.0\">C</text>\n</g>\n<g class=\"key idle\" data-key=\"V\">\n<rect x=\"198\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"213.0\" y=\"168.0\">V</text>\n</g>\n<g class=\"key idle\" data-key=\"B\">\n<rect x=\"232\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"247.0\" y=\"168.0\">B</text>\n</g>\n<g class=\"key idle\" data-key=\"N\">\n<rect x=\"266\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"281.0\" y=\"168.0\">N</text>\n</g>\n<g class=\"key idle\" data-key=\"M\">\n<rect x=\"300\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"315.0\" y=\"168.0\">M</text>\n</g>\n<g class=\"key idle\" data-key=\"comma\">\n<rect x=\"334\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"349.0\" y=\"168.0\">,</text>\n</g>\n<g class=\"key idle\" data-key=\"period\">\n<rect x=\"368\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"383.0\" y=\"168.0\">.</text>\n</g>\n<g class=\"key idle\" data-key=\"slash\">\n<rect x=\"402\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"417.0\" y=\"168.0\">/</text>\n</g>\n<g class=\"key modifier\" data-key=\"shift-right\">\n<rect x=\"436\" y=\"152\" width=\"54\" height=\"30\" rx=\"5\"/>\n<text x=\"463.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key modifier\" data-key=\"fn\">\n<rect x=\"16\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"198\">fn</text>\n<text class=\"small\" x=\"31.0\" y=\"209\">🌐</text>\n</g>\n<g class=\"key idle\" data-key=\"control\">\n<rect x=\"50\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"69.0\" y=\"202.0\">control</text>\n</g>\n<g class=\"key idle\" data-key=\"option-left\">\n<rect x=\"92\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key idle\" data-key=\"command-left\">\n<rect x=\"134\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"157.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"space\">\n<rect x=\"184\" y=\"186\" width=\"214\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key idle\" data-key=\"command-right\">\n<rect x=\"402\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"425.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"option-right\">\n<rect x=\"452\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"471.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key idle\" data-key=\"Left\">\n<rect x=\"494\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"509.0\" y=\"202.0\">←</text>\n</g>\n<g class=\"key idle\" data-key=\"Up\">\n<rect x=\"528\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"168.0\">↑</text>\n</g>\n<g class=\"key idle\" data-key=\"Down\">\n<rect x=\"528\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"202.0\">↓</text>\n</g>\n<g class=\"key idle\" data-key=\"Right\">\n<rect x=\"562\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"577.0\" y=\"202.0\">→</text>\n</g>", "legend": "<li><b>Globe + Shift + A</b><span>显示或隐藏 App 资源库</span></li>"}, "command": {"svg": "<g class=\"key idle\" data-key=\"esc\">\n<rect x=\"16\" y=\"16\" width=\"42\" height=\"30\" rx=\"5\"/>\n<text x=\"37.0\" y=\"32.0\">esc</text>\n</g>\n<g class=\"key idle\" data-key=\"f1\">\n<rect x=\"70\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"85.0\" y=\"32.0\">F1</text>\n</g>\n<g class=\"key idle\" data-key=\"f2\">\n<rect x=\"104\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"119.0\" y=\"32.0\">F2</text>\n</g>\n<g class=\"key idle\" data-key=\"f3\">\n<rect x=\"138\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"153.0\" y=\"32.0\">F3</text>\n</g>\n<g class=\"key idle\" data-key=\"f4\">\n<rect x=\"172\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"187.0\" y=\"32.0\">F4</text>\n</g>\n<g class=\"key idle\" data-key=\"f5\">\n<rect x=\"224\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"239.0\" y=\"32.0\">F5</text>\n</g>\n<g class=\"key idle\" data-key=\"f6\">\n<rect x=\"258\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"273.0\" y=\"32.0\">F6</text>\n</g>\n<g class=\"key idle\" data-key=\"f7\">\n<rect x=\"292\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"307.0\" y=\"32.0\">F7</text>\n</g>\n<g class=\"key idle\" data-key=\"f8\">\n<rect x=\"326\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"341.0\" y=\"32.0\">F8</text>\n</g>\n<g class=\"key idle\" data-key=\"f9\">\n<rect x=\"378\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"393.0\" y=\"32.0\">F9</text>\n</g>\n<g class=\"key idle\" data-key=\"f10\">\n<rect x=\"412\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"427.0\" y=\"32.0\">F10</text>\n</g>\n<g class=\"key idle\" data-key=\"f11\">\n<rect x=\"446\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"461.0\" y=\"32.0\">F11</text>\n</g>\n<g class=\"key idle\" data-key=\"f12\">\n<rect x=\"480\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"495.0\" y=\"32.0\">F12</text>\n</g>\n<g class=\"key idle\" data-key=\"special\">\n<rect x=\"522\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key idle\" data-key=\"grave\">\n<rect x=\"16\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"66.0\">`</text>\n</g>\n<g class=\"key idle\" data-key=\"1\">\n<rect x=\"50\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"65.0\" y=\"66.0\">1</text>\n</g>\n<g class=\"key idle\" data-key=\"2\">\n<rect x=\"84\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"99.0\" y=\"66.0\">2</text>\n</g>\n<g class=\"key idle\" data-key=\"3\">\n<rect x=\"118\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"133.0\" y=\"66.0\">3</text>\n</g>\n<g class=\"key idle\" data-key=\"4\">\n<rect x=\"152\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"167.0\" y=\"66.0\">4</text>\n</g>\n<g class=\"key idle\" data-key=\"5\">\n<rect x=\"186\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"201.0\" y=\"66.0\">5</text>\n</g>\n<g class=\"key idle\" data-key=\"6\">\n<rect x=\"220\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"235.0\" y=\"66.0\">6</text>\n</g>\n<g class=\"key idle\" data-key=\"7\">\n<rect x=\"254\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"269.0\" y=\"66.0\">7</text>\n</g>\n<g class=\"key idle\" data-key=\"8\">\n<rect x=\"288\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"303.0\" y=\"66.0\">8</text>\n</g>\n<g class=\"key idle\" data-key=\"9\">\n<rect x=\"322\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"337.0\" y=\"66.0\">9</text>\n</g>\n<g class=\"key idle\" data-key=\"0\">\n<rect x=\"356\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"371.0\" y=\"66.0\">0</text>\n</g>\n<g class=\"key idle\" data-key=\"minus\">\n<rect x=\"390\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"405.0\" y=\"66.0\">-</text>\n</g>\n<g class=\"key idle\" data-key=\"equal\">\n<rect x=\"424\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"439.0\" y=\"66.0\">=</text>\n</g>\n<g class=\"key idle\" data-key=\"backspace\">\n<rect x=\"458\" y=\"50\" width=\"64\" height=\"30\" rx=\"5\"/>\n<text x=\"490.0\" y=\"66.0\">delete</text>\n</g>\n<g class=\"key idle\" data-key=\"tab\">\n<rect x=\"16\" y=\"84\" width=\"48\" height=\"30\" rx=\"5\"/>\n<text x=\"40.0\" y=\"100.0\">tab</text>\n</g>\n<g class=\"key idle\" data-key=\"Q\">\n<rect x=\"68\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"83.0\" y=\"100.0\">Q</text>\n</g>\n<g class=\"key target\" data-key=\"W\">\n<rect x=\"102\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"117.0\" y=\"100.0\">W</text>\n<circle cx=\"126\" cy=\"90\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"E\">\n<rect x=\"136\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"151.0\" y=\"100.0\">E</text>\n</g>\n<g class=\"key idle\" data-key=\"R\">\n<rect x=\"170\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"185.0\" y=\"100.0\">R</text>\n</g>\n<g class=\"key idle\" data-key=\"T\">\n<rect x=\"204\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"219.0\" y=\"100.0\">T</text>\n</g>\n<g class=\"key idle\" data-key=\"Y\">\n<rect x=\"238\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"253.0\" y=\"100.0\">Y</text>\n</g>\n<g class=\"key target\" data-key=\"U\">\n<rect x=\"272\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"287.0\" y=\"100.0\">U</text>\n<circle cx=\"296\" cy=\"90\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"I\">\n<rect x=\"306\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"321.0\" y=\"100.0\">I</text>\n<circle cx=\"330\" cy=\"90\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"O\">\n<rect x=\"340\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"355.0\" y=\"100.0\">O</text>\n</g>\n<g class=\"key idle\" data-key=\"P\">\n<rect x=\"374\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"389.0\" y=\"100.0\">P</text>\n</g>\n<g class=\"key idle\" data-key=\"lbrack\">\n<rect x=\"408\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"423.0\" y=\"100.0\">[</text>\n</g>\n<g class=\"key idle\" data-key=\"rbrack\">\n<rect x=\"442\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"457.0\" y=\"100.0\">]</text>\n</g>\n<g class=\"key idle\" data-key=\"backslash\">\n<rect x=\"476\" y=\"84\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"499.0\" y=\"100.0\">\\</text>\n</g>\n<g class=\"key idle\" data-key=\"caps\">\n<rect x=\"16\" y=\"118\" width=\"58\" height=\"30\" rx=\"5\"/>\n<text x=\"45.0\" y=\"134.0\">caps</text>\n</g>\n<g class=\"key target\" data-key=\"A\">\n<rect x=\"78\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"93.0\" y=\"134.0\">A</text>\n<circle cx=\"102\" cy=\"124\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"S\">\n<rect x=\"112\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"127.0\" y=\"134.0\">S</text>\n</g>\n<g class=\"key idle\" data-key=\"D\">\n<rect x=\"146\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"161.0\" y=\"134.0\">D</text>\n</g>\n<g class=\"key idle\" data-key=\"F\">\n<rect x=\"180\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"195.0\" y=\"134.0\">F</text>\n</g>\n<g class=\"key idle\" data-key=\"G\">\n<rect x=\"214\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"229.0\" y=\"134.0\">G</text>\n</g>\n<g class=\"key idle\" data-key=\"H\">\n<rect x=\"248\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"263.0\" y=\"134.0\">H</text>\n</g>\n<g class=\"key idle\" data-key=\"J\">\n<rect x=\"282\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"297.0\" y=\"134.0\">J</text>\n</g>\n<g class=\"key target\" data-key=\"K\">\n<rect x=\"316\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"331.0\" y=\"134.0\">K</text>\n<circle cx=\"340\" cy=\"124\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"L\">\n<rect x=\"350\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"365.0\" y=\"134.0\">L</text>\n</g>\n<g class=\"key idle\" data-key=\"semi\">\n<rect x=\"384\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"399.0\" y=\"134.0\">;</text>\n</g>\n<g class=\"key idle\" data-key=\"quote\">\n<rect x=\"418\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"433.0\" y=\"134.0\">'</text>\n</g>\n<g class=\"key idle\" data-key=\"enter\">\n<rect x=\"452\" y=\"118\" width=\"72\" height=\"30\" rx=\"5\"/>\n<text x=\"488.0\" y=\"134.0\">return</text>\n</g>\n<g class=\"key idle\" data-key=\"shift-left\">\n<rect x=\"16\" y=\"152\" width=\"76\" height=\"30\" rx=\"5\"/>\n<text x=\"54.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key target\" data-key=\"Z\">\n<rect x=\"96\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"168.0\">Z</text>\n<circle cx=\"120\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"X\">\n<rect x=\"130\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"145.0\" y=\"168.0\">X</text>\n<circle cx=\"154\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"C\">\n<rect x=\"164\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"179.0\" y=\"168.0\">C</text>\n<circle cx=\"188\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"V\">\n<rect x=\"198\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"213.0\" y=\"168.0\">V</text>\n<circle cx=\"222\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"B\">\n<rect x=\"232\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"247.0\" y=\"168.0\">B</text>\n<circle cx=\"256\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"N\">\n<rect x=\"266\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"281.0\" y=\"168.0\">N</text>\n<circle cx=\"290\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"M\">\n<rect x=\"300\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"315.0\" y=\"168.0\">M</text>\n<circle cx=\"324\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"comma\">\n<rect x=\"334\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"349.0\" y=\"168.0\">,</text>\n</g>\n<g class=\"key idle\" data-key=\"period\">\n<rect x=\"368\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"383.0\" y=\"168.0\">.</text>\n</g>\n<g class=\"key idle\" data-key=\"slash\">\n<rect x=\"402\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"417.0\" y=\"168.0\">/</text>\n</g>\n<g class=\"key idle\" data-key=\"shift-right\">\n<rect x=\"436\" y=\"152\" width=\"54\" height=\"30\" rx=\"5\"/>\n<text x=\"463.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key idle\" data-key=\"fn\">\n<rect x=\"16\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"198\">fn</text>\n<text class=\"small\" x=\"31.0\" y=\"209\">🌐</text>\n</g>\n<g class=\"key idle\" data-key=\"control\">\n<rect x=\"50\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"69.0\" y=\"202.0\">control</text>\n</g>\n<g class=\"key idle\" data-key=\"option-left\">\n<rect x=\"92\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key modifier\" data-key=\"command-left\">\n<rect x=\"134\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"157.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"space\">\n<rect x=\"184\" y=\"186\" width=\"214\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key modifier\" data-key=\"command-right\">\n<rect x=\"402\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"425.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"option-right\">\n<rect x=\"452\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"471.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key idle\" data-key=\"Left\">\n<rect x=\"494\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"509.0\" y=\"202.0\">←</text>\n</g>\n<g class=\"key idle\" data-key=\"Up\">\n<rect x=\"528\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"168.0\">↑</text>\n</g>\n<g class=\"key idle\" data-key=\"Down\">\n<rect x=\"528\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"202.0\">↓</text>\n</g>\n<g class=\"key idle\" data-key=\"Right\">\n<rect x=\"562\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"577.0\" y=\"202.0\">→</text>\n</g>", "legend": "<li><b>Command + A</b><span>全选</span></li>\n<li><b>Command + B</b><span>粗体</span></li>\n<li><b>Command + C</b><span>拷贝</span></li>\n<li><b>Command + I</b><span>斜体</span></li>\n<li><b>Command + K</b><span>添加链接</span></li>\n<li><b>Command + M</b><span>最小化窗口</span></li>\n<li><b>Command + N</b><span>新建：备忘录、提醒事项、无边记看板；Quick Note 已打开时新建笔记</span></li>\n<li><b>Command + U</b><span>下划线</span></li>\n<li><b>Command + V</b><span>粘贴</span></li>\n<li><b>Command + W</b><span>关闭窗口</span></li>\n<li><b>Command + X</b><span>剪切</span></li>\n<li><b>Command + Z</b><span>撤销</span></li>\n<li><b>Command + Space</b><span>显示或隐藏 Spotlight</span></li>\n<li><b>Command + Tab</b><span>切换到最近使用的下一个 App</span></li>"}, "command-shift": {"svg": "<g class=\"key idle\" data-key=\"esc\">\n<rect x=\"16\" y=\"16\" width=\"42\" height=\"30\" rx=\"5\"/>\n<text x=\"37.0\" y=\"32.0\">esc</text>\n</g>\n<g class=\"key idle\" data-key=\"f1\">\n<rect x=\"70\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"85.0\" y=\"32.0\">F1</text>\n</g>\n<g class=\"key idle\" data-key=\"f2\">\n<rect x=\"104\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"119.0\" y=\"32.0\">F2</text>\n</g>\n<g class=\"key idle\" data-key=\"f3\">\n<rect x=\"138\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"153.0\" y=\"32.0\">F3</text>\n</g>\n<g class=\"key idle\" data-key=\"f4\">\n<rect x=\"172\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"187.0\" y=\"32.0\">F4</text>\n</g>\n<g class=\"key idle\" data-key=\"f5\">\n<rect x=\"224\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"239.0\" y=\"32.0\">F5</text>\n</g>\n<g class=\"key idle\" data-key=\"f6\">\n<rect x=\"258\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"273.0\" y=\"32.0\">F6</text>\n</g>\n<g class=\"key idle\" data-key=\"f7\">\n<rect x=\"292\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"307.0\" y=\"32.0\">F7</text>\n</g>\n<g class=\"key idle\" data-key=\"f8\">\n<rect x=\"326\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"341.0\" y=\"32.0\">F8</text>\n</g>\n<g class=\"key idle\" data-key=\"f9\">\n<rect x=\"378\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"393.0\" y=\"32.0\">F9</text>\n</g>\n<g class=\"key idle\" data-key=\"f10\">\n<rect x=\"412\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"427.0\" y=\"32.0\">F10</text>\n</g>\n<g class=\"key idle\" data-key=\"f11\">\n<rect x=\"446\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"461.0\" y=\"32.0\">F11</text>\n</g>\n<g class=\"key idle\" data-key=\"f12\">\n<rect x=\"480\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"495.0\" y=\"32.0\">F12</text>\n</g>\n<g class=\"key idle\" data-key=\"special\">\n<rect x=\"522\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key idle\" data-key=\"grave\">\n<rect x=\"16\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"66.0\">`</text>\n</g>\n<g class=\"key idle\" data-key=\"1\">\n<rect x=\"50\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"65.0\" y=\"66.0\">1</text>\n</g>\n<g class=\"key idle\" data-key=\"2\">\n<rect x=\"84\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"99.0\" y=\"66.0\">2</text>\n</g>\n<g class=\"key target\" data-key=\"3\">\n<rect x=\"118\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"133.0\" y=\"66.0\">3</text>\n<circle cx=\"142\" cy=\"56\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"4\">\n<rect x=\"152\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"167.0\" y=\"66.0\">4</text>\n<circle cx=\"176\" cy=\"56\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"5\">\n<rect x=\"186\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"201.0\" y=\"66.0\">5</text>\n</g>\n<g class=\"key idle\" data-key=\"6\">\n<rect x=\"220\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"235.0\" y=\"66.0\">6</text>\n</g>\n<g class=\"key target\" data-key=\"7\">\n<rect x=\"254\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"269.0\" y=\"66.0\">7</text>\n<circle cx=\"278\" cy=\"56\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"8\">\n<rect x=\"288\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"303.0\" y=\"66.0\">8</text>\n</g>\n<g class=\"key idle\" data-key=\"9\">\n<rect x=\"322\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"337.0\" y=\"66.0\">9</text>\n</g>\n<g class=\"key idle\" data-key=\"0\">\n<rect x=\"356\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"371.0\" y=\"66.0\">0</text>\n</g>\n<g class=\"key idle\" data-key=\"minus\">\n<rect x=\"390\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"405.0\" y=\"66.0\">-</text>\n</g>\n<g class=\"key idle\" data-key=\"equal\">\n<rect x=\"424\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"439.0\" y=\"66.0\">=</text>\n</g>\n<g class=\"key idle\" data-key=\"backspace\">\n<rect x=\"458\" y=\"50\" width=\"64\" height=\"30\" rx=\"5\"/>\n<text x=\"490.0\" y=\"66.0\">delete</text>\n</g>\n<g class=\"key idle\" data-key=\"tab\">\n<rect x=\"16\" y=\"84\" width=\"48\" height=\"30\" rx=\"5\"/>\n<text x=\"40.0\" y=\"100.0\">tab</text>\n</g>\n<g class=\"key idle\" data-key=\"Q\">\n<rect x=\"68\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"83.0\" y=\"100.0\">Q</text>\n</g>\n<g class=\"key idle\" data-key=\"W\">\n<rect x=\"102\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"117.0\" y=\"100.0\">W</text>\n</g>\n<g class=\"key idle\" data-key=\"E\">\n<rect x=\"136\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"151.0\" y=\"100.0\">E</text>\n</g>\n<g class=\"key idle\" data-key=\"R\">\n<rect x=\"170\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"185.0\" y=\"100.0\">R</text>\n</g>\n<g class=\"key idle\" data-key=\"T\">\n<rect x=\"204\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"219.0\" y=\"100.0\">T</text>\n</g>\n<g class=\"key idle\" data-key=\"Y\">\n<rect x=\"238\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"253.0\" y=\"100.0\">Y</text>\n</g>\n<g class=\"key idle\" data-key=\"U\">\n<rect x=\"272\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"287.0\" y=\"100.0\">U</text>\n</g>\n<g class=\"key idle\" data-key=\"I\">\n<rect x=\"306\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"321.0\" y=\"100.0\">I</text>\n</g>\n<g class=\"key idle\" data-key=\"O\">\n<rect x=\"340\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"355.0\" y=\"100.0\">O</text>\n</g>\n<g class=\"key idle\" data-key=\"P\">\n<rect x=\"374\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"389.0\" y=\"100.0\">P</text>\n</g>\n<g class=\"key idle\" data-key=\"lbrack\">\n<rect x=\"408\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"423.0\" y=\"100.0\">[</text>\n</g>\n<g class=\"key idle\" data-key=\"rbrack\">\n<rect x=\"442\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"457.0\" y=\"100.0\">]</text>\n</g>\n<g class=\"key idle\" data-key=\"backslash\">\n<rect x=\"476\" y=\"84\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"499.0\" y=\"100.0\">\\</text>\n</g>\n<g class=\"key idle\" data-key=\"caps\">\n<rect x=\"16\" y=\"118\" width=\"58\" height=\"30\" rx=\"5\"/>\n<text x=\"45.0\" y=\"134.0\">caps</text>\n</g>\n<g class=\"key idle\" data-key=\"A\">\n<rect x=\"78\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"93.0\" y=\"134.0\">A</text>\n</g>\n<g class=\"key idle\" data-key=\"S\">\n<rect x=\"112\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"127.0\" y=\"134.0\">S</text>\n</g>\n<g class=\"key target\" data-key=\"D\">\n<rect x=\"146\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"161.0\" y=\"134.0\">D</text>\n<circle cx=\"170\" cy=\"124\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"F\">\n<rect x=\"180\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"195.0\" y=\"134.0\">F</text>\n</g>\n<g class=\"key idle\" data-key=\"G\">\n<rect x=\"214\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"229.0\" y=\"134.0\">G</text>\n</g>\n<g class=\"key target\" data-key=\"H\">\n<rect x=\"248\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"263.0\" y=\"134.0\">H</text>\n<circle cx=\"272\" cy=\"124\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"J\">\n<rect x=\"282\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"297.0\" y=\"134.0\">J</text>\n</g>\n<g class=\"key idle\" data-key=\"K\">\n<rect x=\"316\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"331.0\" y=\"134.0\">K</text>\n</g>\n<g class=\"key target\" data-key=\"L\">\n<rect x=\"350\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"365.0\" y=\"134.0\">L</text>\n<circle cx=\"374\" cy=\"124\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"semi\">\n<rect x=\"384\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"399.0\" y=\"134.0\">;</text>\n</g>\n<g class=\"key idle\" data-key=\"quote\">\n<rect x=\"418\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"433.0\" y=\"134.0\">'</text>\n</g>\n<g class=\"key idle\" data-key=\"enter\">\n<rect x=\"452\" y=\"118\" width=\"72\" height=\"30\" rx=\"5\"/>\n<text x=\"488.0\" y=\"134.0\">return</text>\n</g>\n<g class=\"key modifier\" data-key=\"shift-left\">\n<rect x=\"16\" y=\"152\" width=\"76\" height=\"30\" rx=\"5\"/>\n<text x=\"54.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key target\" data-key=\"Z\">\n<rect x=\"96\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"168.0\">Z</text>\n<circle cx=\"120\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"X\">\n<rect x=\"130\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"145.0\" y=\"168.0\">X</text>\n</g>\n<g class=\"key idle\" data-key=\"C\">\n<rect x=\"164\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"179.0\" y=\"168.0\">C</text>\n</g>\n<g class=\"key idle\" data-key=\"V\">\n<rect x=\"198\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"213.0\" y=\"168.0\">V</text>\n</g>\n<g class=\"key target\" data-key=\"B\">\n<rect x=\"232\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"247.0\" y=\"168.0\">B</text>\n<circle cx=\"256\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"N\">\n<rect x=\"266\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"281.0\" y=\"168.0\">N</text>\n<circle cx=\"290\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"M\">\n<rect x=\"300\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"315.0\" y=\"168.0\">M</text>\n</g>\n<g class=\"key idle\" data-key=\"comma\">\n<rect x=\"334\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"349.0\" y=\"168.0\">,</text>\n</g>\n<g class=\"key idle\" data-key=\"period\">\n<rect x=\"368\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"383.0\" y=\"168.0\">.</text>\n</g>\n<g class=\"key idle\" data-key=\"slash\">\n<rect x=\"402\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"417.0\" y=\"168.0\">/</text>\n</g>\n<g class=\"key modifier\" data-key=\"shift-right\">\n<rect x=\"436\" y=\"152\" width=\"54\" height=\"30\" rx=\"5\"/>\n<text x=\"463.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key idle\" data-key=\"fn\">\n<rect x=\"16\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"198\">fn</text>\n<text class=\"small\" x=\"31.0\" y=\"209\">🌐</text>\n</g>\n<g class=\"key idle\" data-key=\"control\">\n<rect x=\"50\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"69.0\" y=\"202.0\">control</text>\n</g>\n<g class=\"key idle\" data-key=\"option-left\">\n<rect x=\"92\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key modifier\" data-key=\"command-left\">\n<rect x=\"134\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"157.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"space\">\n<rect x=\"184\" y=\"186\" width=\"214\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key modifier\" data-key=\"command-right\">\n<rect x=\"402\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"425.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"option-right\">\n<rect x=\"452\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"471.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key idle\" data-key=\"Left\">\n<rect x=\"494\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"509.0\" y=\"202.0\">←</text>\n</g>\n<g class=\"key idle\" data-key=\"Up\">\n<rect x=\"528\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"168.0\">↑</text>\n</g>\n<g class=\"key idle\" data-key=\"Down\">\n<rect x=\"528\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"202.0\">↓</text>\n</g>\n<g class=\"key idle\" data-key=\"Right\">\n<rect x=\"562\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"577.0\" y=\"202.0\">→</text>\n</g>", "legend": "<li><b>Command + Shift + 3</b><span>截取整个屏幕</span></li>\n<li><b>Command + Shift + 4</b><span>截取整个屏幕并打开标记</span></li>\n<li><b>Command + Shift + Z</b><span>重做</span></li>\n<li><b>Command + Shift + H</b><span>提醒事项：显示已完成项目</span></li>\n<li><b>Command + Shift + L</b><span>备忘录：清单</span></li>\n<li><b>Command + Shift + N</b><span>提醒事项：新建列表</span></li>\n<li><b>Command + Shift + D</b><span>无边记：复制看板</span></li>\n<li><b>Command + Shift + B</b><span>无边记：移到最底层</span></li>\n<li><b>Command + Shift + 7</b><span>备忘录：项目符号列表</span></li>"}, "other-command": {"svg": "<g class=\"key idle\" data-key=\"esc\">\n<rect x=\"16\" y=\"16\" width=\"42\" height=\"30\" rx=\"5\"/>\n<text x=\"37.0\" y=\"32.0\">esc</text>\n</g>\n<g class=\"key idle\" data-key=\"f1\">\n<rect x=\"70\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"85.0\" y=\"32.0\">F1</text>\n</g>\n<g class=\"key idle\" data-key=\"f2\">\n<rect x=\"104\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"119.0\" y=\"32.0\">F2</text>\n</g>\n<g class=\"key idle\" data-key=\"f3\">\n<rect x=\"138\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"153.0\" y=\"32.0\">F3</text>\n</g>\n<g class=\"key idle\" data-key=\"f4\">\n<rect x=\"172\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"187.0\" y=\"32.0\">F4</text>\n</g>\n<g class=\"key idle\" data-key=\"f5\">\n<rect x=\"224\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"239.0\" y=\"32.0\">F5</text>\n</g>\n<g class=\"key idle\" data-key=\"f6\">\n<rect x=\"258\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"273.0\" y=\"32.0\">F6</text>\n</g>\n<g class=\"key idle\" data-key=\"f7\">\n<rect x=\"292\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"307.0\" y=\"32.0\">F7</text>\n</g>\n<g class=\"key idle\" data-key=\"f8\">\n<rect x=\"326\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"341.0\" y=\"32.0\">F8</text>\n</g>\n<g class=\"key idle\" data-key=\"f9\">\n<rect x=\"378\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"393.0\" y=\"32.0\">F9</text>\n</g>\n<g class=\"key idle\" data-key=\"f10\">\n<rect x=\"412\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"427.0\" y=\"32.0\">F10</text>\n</g>\n<g class=\"key idle\" data-key=\"f11\">\n<rect x=\"446\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"461.0\" y=\"32.0\">F11</text>\n</g>\n<g class=\"key idle\" data-key=\"f12\">\n<rect x=\"480\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"495.0\" y=\"32.0\">F12</text>\n</g>\n<g class=\"key idle\" data-key=\"special\">\n<rect x=\"522\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key idle\" data-key=\"grave\">\n<rect x=\"16\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"66.0\">`</text>\n</g>\n<g class=\"key idle\" data-key=\"1\">\n<rect x=\"50\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"65.0\" y=\"66.0\">1</text>\n</g>\n<g class=\"key idle\" data-key=\"2\">\n<rect x=\"84\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"99.0\" y=\"66.0\">2</text>\n</g>\n<g class=\"key idle\" data-key=\"3\">\n<rect x=\"118\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"133.0\" y=\"66.0\">3</text>\n</g>\n<g class=\"key idle\" data-key=\"4\">\n<rect x=\"152\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"167.0\" y=\"66.0\">4</text>\n</g>\n<g class=\"key target\" data-key=\"5\">\n<rect x=\"186\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"201.0\" y=\"66.0\">5</text>\n<circle cx=\"210\" cy=\"56\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"6\">\n<rect x=\"220\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"235.0\" y=\"66.0\">6</text>\n</g>\n<g class=\"key idle\" data-key=\"7\">\n<rect x=\"254\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"269.0\" y=\"66.0\">7</text>\n</g>\n<g class=\"key idle\" data-key=\"8\">\n<rect x=\"288\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"303.0\" y=\"66.0\">8</text>\n</g>\n<g class=\"key idle\" data-key=\"9\">\n<rect x=\"322\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"337.0\" y=\"66.0\">9</text>\n</g>\n<g class=\"key idle\" data-key=\"0\">\n<rect x=\"356\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"371.0\" y=\"66.0\">0</text>\n</g>\n<g class=\"key idle\" data-key=\"minus\">\n<rect x=\"390\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"405.0\" y=\"66.0\">-</text>\n</g>\n<g class=\"key idle\" data-key=\"equal\">\n<rect x=\"424\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"439.0\" y=\"66.0\">=</text>\n</g>\n<g class=\"key idle\" data-key=\"backspace\">\n<rect x=\"458\" y=\"50\" width=\"64\" height=\"30\" rx=\"5\"/>\n<text x=\"490.0\" y=\"66.0\">delete</text>\n</g>\n<g class=\"key idle\" data-key=\"tab\">\n<rect x=\"16\" y=\"84\" width=\"48\" height=\"30\" rx=\"5\"/>\n<text x=\"40.0\" y=\"100.0\">tab</text>\n</g>\n<g class=\"key idle\" data-key=\"Q\">\n<rect x=\"68\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"83.0\" y=\"100.0\">Q</text>\n</g>\n<g class=\"key idle\" data-key=\"W\">\n<rect x=\"102\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"117.0\" y=\"100.0\">W</text>\n</g>\n<g class=\"key idle\" data-key=\"E\">\n<rect x=\"136\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"151.0\" y=\"100.0\">E</text>\n</g>\n<g class=\"key idle\" data-key=\"R\">\n<rect x=\"170\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"185.0\" y=\"100.0\">R</text>\n</g>\n<g class=\"key idle\" data-key=\"T\">\n<rect x=\"204\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"219.0\" y=\"100.0\">T</text>\n</g>\n<g class=\"key idle\" data-key=\"Y\">\n<rect x=\"238\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"253.0\" y=\"100.0\">Y</text>\n</g>\n<g class=\"key idle\" data-key=\"U\">\n<rect x=\"272\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"287.0\" y=\"100.0\">U</text>\n</g>\n<g class=\"key idle\" data-key=\"I\">\n<rect x=\"306\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"321.0\" y=\"100.0\">I</text>\n</g>\n<g class=\"key idle\" data-key=\"O\">\n<rect x=\"340\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"355.0\" y=\"100.0\">O</text>\n</g>\n<g class=\"key idle\" data-key=\"P\">\n<rect x=\"374\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"389.0\" y=\"100.0\">P</text>\n</g>\n<g class=\"key idle\" data-key=\"lbrack\">\n<rect x=\"408\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"423.0\" y=\"100.0\">[</text>\n</g>\n<g class=\"key idle\" data-key=\"rbrack\">\n<rect x=\"442\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"457.0\" y=\"100.0\">]</text>\n</g>\n<g class=\"key idle\" data-key=\"backslash\">\n<rect x=\"476\" y=\"84\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"499.0\" y=\"100.0\">\\</text>\n</g>\n<g class=\"key idle\" data-key=\"caps\">\n<rect x=\"16\" y=\"118\" width=\"58\" height=\"30\" rx=\"5\"/>\n<text x=\"45.0\" y=\"134.0\">caps</text>\n</g>\n<g class=\"key idle\" data-key=\"A\">\n<rect x=\"78\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"93.0\" y=\"134.0\">A</text>\n</g>\n<g class=\"key target\" data-key=\"S\">\n<rect x=\"112\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"127.0\" y=\"134.0\">S</text>\n<circle cx=\"136\" cy=\"124\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"D\">\n<rect x=\"146\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"161.0\" y=\"134.0\">D</text>\n</g>\n<g class=\"key idle\" data-key=\"F\">\n<rect x=\"180\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"195.0\" y=\"134.0\">F</text>\n</g>\n<g class=\"key target\" data-key=\"G\">\n<rect x=\"214\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"229.0\" y=\"134.0\">G</text>\n<circle cx=\"238\" cy=\"124\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"H\">\n<rect x=\"248\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"263.0\" y=\"134.0\">H</text>\n</g>\n<g class=\"key idle\" data-key=\"J\">\n<rect x=\"282\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"297.0\" y=\"134.0\">J</text>\n</g>\n<g class=\"key idle\" data-key=\"K\">\n<rect x=\"316\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"331.0\" y=\"134.0\">K</text>\n</g>\n<g class=\"key idle\" data-key=\"L\">\n<rect x=\"350\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"365.0\" y=\"134.0\">L</text>\n</g>\n<g class=\"key idle\" data-key=\"semi\">\n<rect x=\"384\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"399.0\" y=\"134.0\">;</text>\n</g>\n<g class=\"key idle\" data-key=\"quote\">\n<rect x=\"418\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"433.0\" y=\"134.0\">'</text>\n</g>\n<g class=\"key idle\" data-key=\"enter\">\n<rect x=\"452\" y=\"118\" width=\"72\" height=\"30\" rx=\"5\"/>\n<text x=\"488.0\" y=\"134.0\">return</text>\n</g>\n<g class=\"key idle\" data-key=\"shift-left\">\n<rect x=\"16\" y=\"152\" width=\"76\" height=\"30\" rx=\"5\"/>\n<text x=\"54.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key idle\" data-key=\"Z\">\n<rect x=\"96\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"168.0\">Z</text>\n</g>\n<g class=\"key idle\" data-key=\"X\">\n<rect x=\"130\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"145.0\" y=\"168.0\">X</text>\n</g>\n<g class=\"key idle\" data-key=\"C\">\n<rect x=\"164\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"179.0\" y=\"168.0\">C</text>\n</g>\n<g class=\"key idle\" data-key=\"V\">\n<rect x=\"198\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"213.0\" y=\"168.0\">V</text>\n</g>\n<g class=\"key idle\" data-key=\"B\">\n<rect x=\"232\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"247.0\" y=\"168.0\">B</text>\n</g>\n<g class=\"key idle\" data-key=\"N\">\n<rect x=\"266\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"281.0\" y=\"168.0\">N</text>\n</g>\n<g class=\"key idle\" data-key=\"M\">\n<rect x=\"300\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"315.0\" y=\"168.0\">M</text>\n</g>\n<g class=\"key idle\" data-key=\"comma\">\n<rect x=\"334\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"349.0\" y=\"168.0\">,</text>\n</g>\n<g class=\"key idle\" data-key=\"period\">\n<rect x=\"368\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"383.0\" y=\"168.0\">.</text>\n</g>\n<g class=\"key idle\" data-key=\"slash\">\n<rect x=\"402\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"417.0\" y=\"168.0\">/</text>\n</g>\n<g class=\"key idle\" data-key=\"shift-right\">\n<rect x=\"436\" y=\"152\" width=\"54\" height=\"30\" rx=\"5\"/>\n<text x=\"463.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key idle\" data-key=\"fn\">\n<rect x=\"16\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"198\">fn</text>\n<text class=\"small\" x=\"31.0\" y=\"209\">🌐</text>\n</g>\n<g class=\"key idle\" data-key=\"control\">\n<rect x=\"50\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"69.0\" y=\"202.0\">control</text>\n</g>\n<g class=\"key idle\" data-key=\"option-left\">\n<rect x=\"92\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key modifier\" data-key=\"command-left\">\n<rect x=\"134\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"157.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"space\">\n<rect x=\"184\" y=\"186\" width=\"214\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key modifier\" data-key=\"command-right\">\n<rect x=\"402\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"425.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"option-right\">\n<rect x=\"452\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"471.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key idle\" data-key=\"Left\">\n<rect x=\"494\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"509.0\" y=\"202.0\">←</text>\n</g>\n<g class=\"key idle\" data-key=\"Up\">\n<rect x=\"528\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"168.0\">↑</text>\n</g>\n<g class=\"key idle\" data-key=\"Down\">\n<rect x=\"528\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"202.0\">↓</text>\n</g>\n<g class=\"key idle\" data-key=\"Right\">\n<rect x=\"562\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"577.0\" y=\"202.0\">→</text>\n</g>", "legend": "<li><b>Control-Command-S</b><span>备忘录隐藏边栏</span></li>\n<li><b>Command-5</b><span>显示分配给你的提醒事项</span></li>\n<li><b>Option-Command-G</b><span>无边记编组</span></li>"}, "window": {"svg": "<g class=\"key idle\" data-key=\"esc\">\n<rect x=\"16\" y=\"16\" width=\"42\" height=\"30\" rx=\"5\"/>\n<text x=\"37.0\" y=\"32.0\">esc</text>\n</g>\n<g class=\"key idle\" data-key=\"f1\">\n<rect x=\"70\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"85.0\" y=\"32.0\">F1</text>\n</g>\n<g class=\"key idle\" data-key=\"f2\">\n<rect x=\"104\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"119.0\" y=\"32.0\">F2</text>\n</g>\n<g class=\"key idle\" data-key=\"f3\">\n<rect x=\"138\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"153.0\" y=\"32.0\">F3</text>\n</g>\n<g class=\"key idle\" data-key=\"f4\">\n<rect x=\"172\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"187.0\" y=\"32.0\">F4</text>\n</g>\n<g class=\"key idle\" data-key=\"f5\">\n<rect x=\"224\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"239.0\" y=\"32.0\">F5</text>\n</g>\n<g class=\"key idle\" data-key=\"f6\">\n<rect x=\"258\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"273.0\" y=\"32.0\">F6</text>\n</g>\n<g class=\"key idle\" data-key=\"f7\">\n<rect x=\"292\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"307.0\" y=\"32.0\">F7</text>\n</g>\n<g class=\"key idle\" data-key=\"f8\">\n<rect x=\"326\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"341.0\" y=\"32.0\">F8</text>\n</g>\n<g class=\"key idle\" data-key=\"f9\">\n<rect x=\"378\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"393.0\" y=\"32.0\">F9</text>\n</g>\n<g class=\"key idle\" data-key=\"f10\">\n<rect x=\"412\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"427.0\" y=\"32.0\">F10</text>\n</g>\n<g class=\"key idle\" data-key=\"f11\">\n<rect x=\"446\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"461.0\" y=\"32.0\">F11</text>\n</g>\n<g class=\"key idle\" data-key=\"f12\">\n<rect x=\"480\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"495.0\" y=\"32.0\">F12</text>\n</g>\n<g class=\"key idle\" data-key=\"special\">\n<rect x=\"522\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key idle\" data-key=\"grave\">\n<rect x=\"16\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"66.0\">`</text>\n</g>\n<g class=\"key idle\" data-key=\"1\">\n<rect x=\"50\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"65.0\" y=\"66.0\">1</text>\n</g>\n<g class=\"key idle\" data-key=\"2\">\n<rect x=\"84\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"99.0\" y=\"66.0\">2</text>\n</g>\n<g class=\"key idle\" data-key=\"3\">\n<rect x=\"118\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"133.0\" y=\"66.0\">3</text>\n</g>\n<g class=\"key idle\" data-key=\"4\">\n<rect x=\"152\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"167.0\" y=\"66.0\">4</text>\n</g>\n<g class=\"key idle\" data-key=\"5\">\n<rect x=\"186\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"201.0\" y=\"66.0\">5</text>\n</g>\n<g class=\"key idle\" data-key=\"6\">\n<rect x=\"220\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"235.0\" y=\"66.0\">6</text>\n</g>\n<g class=\"key idle\" data-key=\"7\">\n<rect x=\"254\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"269.0\" y=\"66.0\">7</text>\n</g>\n<g class=\"key idle\" data-key=\"8\">\n<rect x=\"288\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"303.0\" y=\"66.0\">8</text>\n</g>\n<g class=\"key idle\" data-key=\"9\">\n<rect x=\"322\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"337.0\" y=\"66.0\">9</text>\n</g>\n<g class=\"key idle\" data-key=\"0\">\n<rect x=\"356\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"371.0\" y=\"66.0\">0</text>\n</g>\n<g class=\"key idle\" data-key=\"minus\">\n<rect x=\"390\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"405.0\" y=\"66.0\">-</text>\n</g>\n<g class=\"key idle\" data-key=\"equal\">\n<rect x=\"424\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"439.0\" y=\"66.0\">=</text>\n</g>\n<g class=\"key idle\" data-key=\"backspace\">\n<rect x=\"458\" y=\"50\" width=\"64\" height=\"30\" rx=\"5\"/>\n<text x=\"490.0\" y=\"66.0\">delete</text>\n</g>\n<g class=\"key idle\" data-key=\"tab\">\n<rect x=\"16\" y=\"84\" width=\"48\" height=\"30\" rx=\"5\"/>\n<text x=\"40.0\" y=\"100.0\">tab</text>\n</g>\n<g class=\"key idle\" data-key=\"Q\">\n<rect x=\"68\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"83.0\" y=\"100.0\">Q</text>\n</g>\n<g class=\"key idle\" data-key=\"W\">\n<rect x=\"102\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"117.0\" y=\"100.0\">W</text>\n</g>\n<g class=\"key idle\" data-key=\"E\">\n<rect x=\"136\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"151.0\" y=\"100.0\">E</text>\n</g>\n<g class=\"key idle\" data-key=\"R\">\n<rect x=\"170\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"185.0\" y=\"100.0\">R</text>\n</g>\n<g class=\"key idle\" data-key=\"T\">\n<rect x=\"204\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"219.0\" y=\"100.0\">T</text>\n</g>\n<g class=\"key idle\" data-key=\"Y\">\n<rect x=\"238\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"253.0\" y=\"100.0\">Y</text>\n</g>\n<g class=\"key idle\" data-key=\"U\">\n<rect x=\"272\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"287.0\" y=\"100.0\">U</text>\n</g>\n<g class=\"key idle\" data-key=\"I\">\n<rect x=\"306\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"321.0\" y=\"100.0\">I</text>\n</g>\n<g class=\"key idle\" data-key=\"O\">\n<rect x=\"340\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"355.0\" y=\"100.0\">O</text>\n</g>\n<g class=\"key idle\" data-key=\"P\">\n<rect x=\"374\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"389.0\" y=\"100.0\">P</text>\n</g>\n<g class=\"key idle\" data-key=\"lbrack\">\n<rect x=\"408\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"423.0\" y=\"100.0\">[</text>\n</g>\n<g class=\"key idle\" data-key=\"rbrack\">\n<rect x=\"442\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"457.0\" y=\"100.0\">]</text>\n</g>\n<g class=\"key idle\" data-key=\"backslash\">\n<rect x=\"476\" y=\"84\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"499.0\" y=\"100.0\">\\</text>\n</g>\n<g class=\"key idle\" data-key=\"caps\">\n<rect x=\"16\" y=\"118\" width=\"58\" height=\"30\" rx=\"5\"/>\n<text x=\"45.0\" y=\"134.0\">caps</text>\n</g>\n<g class=\"key idle\" data-key=\"A\">\n<rect x=\"78\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"93.0\" y=\"134.0\">A</text>\n</g>\n<g class=\"key idle\" data-key=\"S\">\n<rect x=\"112\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"127.0\" y=\"134.0\">S</text>\n</g>\n<g class=\"key idle\" data-key=\"D\">\n<rect x=\"146\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"161.0\" y=\"134.0\">D</text>\n</g>\n<g class=\"key idle\" data-key=\"F\">\n<rect x=\"180\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"195.0\" y=\"134.0\">F</text>\n</g>\n<g class=\"key idle\" data-key=\"G\">\n<rect x=\"214\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"229.0\" y=\"134.0\">G</text>\n</g>\n<g class=\"key idle\" data-key=\"H\">\n<rect x=\"248\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"263.0\" y=\"134.0\">H</text>\n</g>\n<g class=\"key idle\" data-key=\"J\">\n<rect x=\"282\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"297.0\" y=\"134.0\">J</text>\n</g>\n<g class=\"key idle\" data-key=\"K\">\n<rect x=\"316\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"331.0\" y=\"134.0\">K</text>\n</g>\n<g class=\"key idle\" data-key=\"L\">\n<rect x=\"350\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"365.0\" y=\"134.0\">L</text>\n</g>\n<g class=\"key idle\" data-key=\"semi\">\n<rect x=\"384\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"399.0\" y=\"134.0\">;</text>\n</g>\n<g class=\"key idle\" data-key=\"quote\">\n<rect x=\"418\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"433.0\" y=\"134.0\">'</text>\n</g>\n<g class=\"key idle\" data-key=\"enter\">\n<rect x=\"452\" y=\"118\" width=\"72\" height=\"30\" rx=\"5\"/>\n<text x=\"488.0\" y=\"134.0\">return</text>\n</g>\n<g class=\"key idle\" data-key=\"shift-left\">\n<rect x=\"16\" y=\"152\" width=\"76\" height=\"30\" rx=\"5\"/>\n<text x=\"54.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key idle\" data-key=\"Z\">\n<rect x=\"96\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"168.0\">Z</text>\n</g>\n<g class=\"key idle\" data-key=\"X\">\n<rect x=\"130\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"145.0\" y=\"168.0\">X</text>\n</g>\n<g class=\"key idle\" data-key=\"C\">\n<rect x=\"164\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"179.0\" y=\"168.0\">C</text>\n</g>\n<g class=\"key idle\" data-key=\"V\">\n<rect x=\"198\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"213.0\" y=\"168.0\">V</text>\n</g>\n<g class=\"key idle\" data-key=\"B\">\n<rect x=\"232\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"247.0\" y=\"168.0\">B</text>\n</g>\n<g class=\"key idle\" data-key=\"N\">\n<rect x=\"266\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"281.0\" y=\"168.0\">N</text>\n</g>\n<g class=\"key idle\" data-key=\"M\">\n<rect x=\"300\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"315.0\" y=\"168.0\">M</text>\n</g>\n<g class=\"key idle\" data-key=\"comma\">\n<rect x=\"334\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"349.0\" y=\"168.0\">,</text>\n</g>\n<g class=\"key idle\" data-key=\"period\">\n<rect x=\"368\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"383.0\" y=\"168.0\">.</text>\n</g>\n<g class=\"key idle\" data-key=\"slash\">\n<rect x=\"402\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"417.0\" y=\"168.0\">/</text>\n</g>\n<g class=\"key idle\" data-key=\"shift-right\">\n<rect x=\"436\" y=\"152\" width=\"54\" height=\"30\" rx=\"5\"/>\n<text x=\"463.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key modifier\" data-key=\"fn\">\n<rect x=\"16\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"198\">fn</text>\n<text class=\"small\" x=\"31.0\" y=\"209\">🌐</text>\n</g>\n<g class=\"key modifier\" data-key=\"control\">\n<rect x=\"50\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"69.0\" y=\"202.0\">control</text>\n</g>\n<g class=\"key idle\" data-key=\"option-left\">\n<rect x=\"92\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key idle\" data-key=\"command-left\">\n<rect x=\"134\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"157.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"space\">\n<rect x=\"184\" y=\"186\" width=\"214\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key idle\" data-key=\"command-right\">\n<rect x=\"402\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"425.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"option-right\">\n<rect x=\"452\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"471.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key target\" data-key=\"Left\">\n<rect x=\"494\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"509.0\" y=\"202.0\">←</text>\n<circle cx=\"518\" cy=\"192\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"Up\">\n<rect x=\"528\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"168.0\">↑</text>\n<circle cx=\"552\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"Down\">\n<rect x=\"528\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"202.0\">↓</text>\n<circle cx=\"552\" cy=\"192\" r=\"2.2\"/>\n</g>\n<g class=\"key target\" data-key=\"Right\">\n<rect x=\"562\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"577.0\" y=\"202.0\">→</text>\n<circle cx=\"586\" cy=\"192\" r=\"2.2\"/>\n</g>", "legend": "<li><b>Control-Globe-Left</b><span>当前窗口贴左半屏</span></li>\n<li><b>Control-Globe-Right</b><span>当前窗口贴右半屏</span></li>\n<li><b>Control-Globe-Up</b><span>当前窗口贴上半屏</span></li>\n<li><b>Control-Globe-Down</b><span>当前窗口贴下半屏</span></li>"}, "fka": {"svg": "<g class=\"key idle\" data-key=\"esc\">\n<rect x=\"16\" y=\"16\" width=\"42\" height=\"30\" rx=\"5\"/>\n<text x=\"37.0\" y=\"32.0\">esc</text>\n</g>\n<g class=\"key idle\" data-key=\"f1\">\n<rect x=\"70\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"85.0\" y=\"32.0\">F1</text>\n</g>\n<g class=\"key idle\" data-key=\"f2\">\n<rect x=\"104\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"119.0\" y=\"32.0\">F2</text>\n</g>\n<g class=\"key idle\" data-key=\"f3\">\n<rect x=\"138\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"153.0\" y=\"32.0\">F3</text>\n</g>\n<g class=\"key idle\" data-key=\"f4\">\n<rect x=\"172\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"187.0\" y=\"32.0\">F4</text>\n</g>\n<g class=\"key idle\" data-key=\"f5\">\n<rect x=\"224\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"239.0\" y=\"32.0\">F5</text>\n</g>\n<g class=\"key idle\" data-key=\"f6\">\n<rect x=\"258\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"273.0\" y=\"32.0\">F6</text>\n</g>\n<g class=\"key idle\" data-key=\"f7\">\n<rect x=\"292\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"307.0\" y=\"32.0\">F7</text>\n</g>\n<g class=\"key idle\" data-key=\"f8\">\n<rect x=\"326\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"341.0\" y=\"32.0\">F8</text>\n</g>\n<g class=\"key idle\" data-key=\"f9\">\n<rect x=\"378\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"393.0\" y=\"32.0\">F9</text>\n</g>\n<g class=\"key idle\" data-key=\"f10\">\n<rect x=\"412\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"427.0\" y=\"32.0\">F10</text>\n</g>\n<g class=\"key idle\" data-key=\"f11\">\n<rect x=\"446\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"461.0\" y=\"32.0\">F11</text>\n</g>\n<g class=\"key idle\" data-key=\"f12\">\n<rect x=\"480\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"495.0\" y=\"32.0\">F12</text>\n</g>\n<g class=\"key idle\" data-key=\"special\">\n<rect x=\"522\" y=\"16\" width=\"30\" height=\"30\" rx=\"5\"/>\n</g>\n<g class=\"key idle\" data-key=\"grave\">\n<rect x=\"16\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"66.0\">`</text>\n</g>\n<g class=\"key idle\" data-key=\"1\">\n<rect x=\"50\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"65.0\" y=\"66.0\">1</text>\n</g>\n<g class=\"key idle\" data-key=\"2\">\n<rect x=\"84\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"99.0\" y=\"66.0\">2</text>\n</g>\n<g class=\"key idle\" data-key=\"3\">\n<rect x=\"118\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"133.0\" y=\"66.0\">3</text>\n</g>\n<g class=\"key idle\" data-key=\"4\">\n<rect x=\"152\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"167.0\" y=\"66.0\">4</text>\n</g>\n<g class=\"key idle\" data-key=\"5\">\n<rect x=\"186\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"201.0\" y=\"66.0\">5</text>\n</g>\n<g class=\"key idle\" data-key=\"6\">\n<rect x=\"220\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"235.0\" y=\"66.0\">6</text>\n</g>\n<g class=\"key idle\" data-key=\"7\">\n<rect x=\"254\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"269.0\" y=\"66.0\">7</text>\n</g>\n<g class=\"key idle\" data-key=\"8\">\n<rect x=\"288\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"303.0\" y=\"66.0\">8</text>\n</g>\n<g class=\"key idle\" data-key=\"9\">\n<rect x=\"322\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"337.0\" y=\"66.0\">9</text>\n</g>\n<g class=\"key idle\" data-key=\"0\">\n<rect x=\"356\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"371.0\" y=\"66.0\">0</text>\n</g>\n<g class=\"key idle\" data-key=\"minus\">\n<rect x=\"390\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"405.0\" y=\"66.0\">-</text>\n</g>\n<g class=\"key idle\" data-key=\"equal\">\n<rect x=\"424\" y=\"50\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"439.0\" y=\"66.0\">=</text>\n</g>\n<g class=\"key idle\" data-key=\"backspace\">\n<rect x=\"458\" y=\"50\" width=\"64\" height=\"30\" rx=\"5\"/>\n<text x=\"490.0\" y=\"66.0\">delete</text>\n</g>\n<g class=\"key target\" data-key=\"tab\">\n<rect x=\"16\" y=\"84\" width=\"48\" height=\"30\" rx=\"5\"/>\n<text x=\"40.0\" y=\"100.0\">tab</text>\n<circle cx=\"58\" cy=\"90\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"Q\">\n<rect x=\"68\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"83.0\" y=\"100.0\">Q</text>\n</g>\n<g class=\"key idle\" data-key=\"W\">\n<rect x=\"102\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"117.0\" y=\"100.0\">W</text>\n</g>\n<g class=\"key idle\" data-key=\"E\">\n<rect x=\"136\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"151.0\" y=\"100.0\">E</text>\n</g>\n<g class=\"key idle\" data-key=\"R\">\n<rect x=\"170\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"185.0\" y=\"100.0\">R</text>\n</g>\n<g class=\"key idle\" data-key=\"T\">\n<rect x=\"204\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"219.0\" y=\"100.0\">T</text>\n</g>\n<g class=\"key idle\" data-key=\"Y\">\n<rect x=\"238\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"253.0\" y=\"100.0\">Y</text>\n</g>\n<g class=\"key idle\" data-key=\"U\">\n<rect x=\"272\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"287.0\" y=\"100.0\">U</text>\n</g>\n<g class=\"key idle\" data-key=\"I\">\n<rect x=\"306\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"321.0\" y=\"100.0\">I</text>\n</g>\n<g class=\"key idle\" data-key=\"O\">\n<rect x=\"340\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"355.0\" y=\"100.0\">O</text>\n</g>\n<g class=\"key idle\" data-key=\"P\">\n<rect x=\"374\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"389.0\" y=\"100.0\">P</text>\n</g>\n<g class=\"key idle\" data-key=\"lbrack\">\n<rect x=\"408\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"423.0\" y=\"100.0\">[</text>\n</g>\n<g class=\"key idle\" data-key=\"rbrack\">\n<rect x=\"442\" y=\"84\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"457.0\" y=\"100.0\">]</text>\n</g>\n<g class=\"key idle\" data-key=\"backslash\">\n<rect x=\"476\" y=\"84\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"499.0\" y=\"100.0\">\\</text>\n</g>\n<g class=\"key idle\" data-key=\"caps\">\n<rect x=\"16\" y=\"118\" width=\"58\" height=\"30\" rx=\"5\"/>\n<text x=\"45.0\" y=\"134.0\">caps</text>\n</g>\n<g class=\"key idle\" data-key=\"A\">\n<rect x=\"78\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"93.0\" y=\"134.0\">A</text>\n</g>\n<g class=\"key idle\" data-key=\"S\">\n<rect x=\"112\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"127.0\" y=\"134.0\">S</text>\n</g>\n<g class=\"key idle\" data-key=\"D\">\n<rect x=\"146\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"161.0\" y=\"134.0\">D</text>\n</g>\n<g class=\"key idle\" data-key=\"F\">\n<rect x=\"180\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"195.0\" y=\"134.0\">F</text>\n</g>\n<g class=\"key idle\" data-key=\"G\">\n<rect x=\"214\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"229.0\" y=\"134.0\">G</text>\n</g>\n<g class=\"key target\" data-key=\"H\">\n<rect x=\"248\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"263.0\" y=\"134.0\">H</text>\n<circle cx=\"272\" cy=\"124\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"J\">\n<rect x=\"282\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"297.0\" y=\"134.0\">J</text>\n</g>\n<g class=\"key idle\" data-key=\"K\">\n<rect x=\"316\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"331.0\" y=\"134.0\">K</text>\n</g>\n<g class=\"key idle\" data-key=\"L\">\n<rect x=\"350\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"365.0\" y=\"134.0\">L</text>\n</g>\n<g class=\"key idle\" data-key=\"semi\">\n<rect x=\"384\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"399.0\" y=\"134.0\">;</text>\n</g>\n<g class=\"key idle\" data-key=\"quote\">\n<rect x=\"418\" y=\"118\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"433.0\" y=\"134.0\">'</text>\n</g>\n<g class=\"key idle\" data-key=\"enter\">\n<rect x=\"452\" y=\"118\" width=\"72\" height=\"30\" rx=\"5\"/>\n<text x=\"488.0\" y=\"134.0\">return</text>\n</g>\n<g class=\"key idle\" data-key=\"shift-left\">\n<rect x=\"16\" y=\"152\" width=\"76\" height=\"30\" rx=\"5\"/>\n<text x=\"54.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key idle\" data-key=\"Z\">\n<rect x=\"96\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"168.0\">Z</text>\n</g>\n<g class=\"key idle\" data-key=\"X\">\n<rect x=\"130\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"145.0\" y=\"168.0\">X</text>\n</g>\n<g class=\"key target\" data-key=\"C\">\n<rect x=\"164\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"179.0\" y=\"168.0\">C</text>\n<circle cx=\"188\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"V\">\n<rect x=\"198\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"213.0\" y=\"168.0\">V</text>\n</g>\n<g class=\"key idle\" data-key=\"B\">\n<rect x=\"232\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"247.0\" y=\"168.0\">B</text>\n</g>\n<g class=\"key target\" data-key=\"N\">\n<rect x=\"266\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"281.0\" y=\"168.0\">N</text>\n<circle cx=\"290\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"M\">\n<rect x=\"300\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"315.0\" y=\"168.0\">M</text>\n</g>\n<g class=\"key idle\" data-key=\"comma\">\n<rect x=\"334\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"349.0\" y=\"168.0\">,</text>\n</g>\n<g class=\"key idle\" data-key=\"period\">\n<rect x=\"368\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"383.0\" y=\"168.0\">.</text>\n</g>\n<g class=\"key idle\" data-key=\"slash\">\n<rect x=\"402\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"417.0\" y=\"168.0\">/</text>\n</g>\n<g class=\"key idle\" data-key=\"shift-right\">\n<rect x=\"436\" y=\"152\" width=\"54\" height=\"30\" rx=\"5\"/>\n<text x=\"463.0\" y=\"168.0\">shift</text>\n</g>\n<g class=\"key modifier\" data-key=\"fn\">\n<rect x=\"16\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"31.0\" y=\"198\">fn</text>\n<text class=\"small\" x=\"31.0\" y=\"209\">🌐</text>\n</g>\n<g class=\"key idle\" data-key=\"control\">\n<rect x=\"50\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"69.0\" y=\"202.0\">control</text>\n</g>\n<g class=\"key idle\" data-key=\"option-left\">\n<rect x=\"92\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"111.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key idle\" data-key=\"command-left\">\n<rect x=\"134\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"157.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key target\" data-key=\"space\">\n<rect x=\"184\" y=\"186\" width=\"214\" height=\"30\" rx=\"5\"/>\n<circle cx=\"392\" cy=\"192\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"command-right\">\n<rect x=\"402\" y=\"186\" width=\"46\" height=\"30\" rx=\"5\"/>\n<text x=\"425.0\" y=\"202.0\">command</text>\n</g>\n<g class=\"key idle\" data-key=\"option-right\">\n<rect x=\"452\" y=\"186\" width=\"38\" height=\"30\" rx=\"5\"/>\n<text x=\"471.0\" y=\"202.0\">option</text>\n</g>\n<g class=\"key idle\" data-key=\"Left\">\n<rect x=\"494\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"509.0\" y=\"202.0\">←</text>\n</g>\n<g class=\"key target\" data-key=\"Up\">\n<rect x=\"528\" y=\"152\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"168.0\">↑</text>\n<circle cx=\"552\" cy=\"158\" r=\"2.2\"/>\n</g>\n<g class=\"key idle\" data-key=\"Down\">\n<rect x=\"528\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"543.0\" y=\"202.0\">↓</text>\n</g>\n<g class=\"key idle\" data-key=\"Right\">\n<rect x=\"562\" y=\"186\" width=\"30\" height=\"30\" rx=\"5\"/>\n<text x=\"577.0\" y=\"202.0\">→</text>\n</g>", "legend": "<li><b>Fn-H</b><span>主屏幕</span></li>\n<li><b>Fn-C</b><span>控制中心</span></li>\n<li><b>Fn-N</b><span>通知中心</span></li>\n<li><b>Tab-H</b><span>查看命令；Tab / Shift-Tab：移动焦点</span></li>\n<li><b>Space</b><span>Space：激活所选项目</span></li>\n<li><b>Fn-Up Arrow</b><span>App 切换器</span></li>"}};
-const board = document.querySelector('#board');
-const legend = document.querySelector('#legend');
-function show(id) {
-  board.innerHTML = '<svg viewBox="0 0 760 250" role="img" aria-label="iPad 外接键盘">' + DATA[id].svg + '</svg>';
-  legend.innerHTML = DATA[id].legend;
-  document.querySelectorAll('button').forEach(btn => btn.classList.toggle('active', btn.dataset.layer === id));
+// Exact documented shortcuts preserved from Apple Support sources (checked 2026-10-03)
+const LAYERS = [
+  { id: 'globe',         name: 'Globe',          sym: '🌐',      defaultMods: ['globe'],                  desc: '<strong>Globe 系统导航</strong> — 在任意 App 中快速切换桌面、控制中心、全屏与锁屏。' },
+  { id: 'globe-shift',   name: 'Globe-Shift',    sym: '🌐⇧',     defaultMods: ['globe', 'shift'],         desc: '<strong>Globe + Shift</strong> — 快速打开或收起 App 资源库。' },
+  { id: 'command',       name: 'Command',        sym: '⌘',       defaultMods: ['command'],                desc: '<strong>Command 常用编辑</strong> — 复制粘贴、文本样式、Spotlight 搜索与窗口关闭。' },
+  { id: 'command-shift', name: 'Command-Shift',  sym: '⌘⇧',      defaultMods: ['command', 'shift'],       desc: '<strong>Command + Shift</strong> — 截图、重做，以及备忘录/提醒事项/无边记进阶动作。' },
+  { id: 'other-command', name: '其他 Command 组合', sym: '⌃/⌥⌘', defaultMods: ['command'],                desc: '<strong>混合修饰键</strong> — 悬停卡片或按键可查看该快捷键需要同时按住的完整修饰键。' },
+  { id: 'window',        name: '窗口方向键',       sym: '⌃🌐',     defaultMods: ['control', 'globe'],       desc: '<strong>iPadOS 26 窗口贴边</strong> — 需开启窗口化 App 或台前调度，悬停查看分屏示意图。' },
+  { id: 'fka',           name: '完整键盘访问',     sym: 'FKA',     defaultMods: ['globe'],                  desc: '<strong>辅助功能 · 完整键盘访问</strong> — 开启后可用 Fn、Tab 与 Space 纯键盘操控界面。' },
+];
+
+const SHORTCUTS = [
+  // Globe
+  { id:'g-a', layer:'globe', mods:['globe'], key:'A', short:'程序坞', desc:'显示或隐藏程序坞', cat:'系统', hook:'A = App Dock（底部程序坞）' },
+  { id:'g-c', layer:'globe', mods:['globe'], key:'C', short:'控制中心', desc:'控制中心', cat:'系统', hook:'C = Control Center' },
+  { id:'g-f', layer:'globe', mods:['globe'], key:'F', short:'全屏', desc:'进入或退出全屏', cat:'窗口', hook:'F = Fullscreen 全屏' },
+  { id:'g-h', layer:'globe', mods:['globe'], key:'H', short:'主屏幕', desc:'主屏幕', cat:'系统', hook:'H = Home 主屏幕' },
+  { id:'g-m', layer:'globe', mods:['globe'], key:'M', short:'菜单栏', desc:'菜单栏', cat:'系统', hook:'M = Menu Bar 菜单栏' },
+  { id:'g-n', layer:'globe', mods:['globe'], key:'N', short:'锁屏', desc:'锁屏', cat:'系统', hook:'注意：常规模式下 Globe+N 为锁屏（完整键盘访问下为通知中心）' },
+  { id:'g-q', layer:'globe', mods:['globe'], key:'Q', short:'快记', desc:'Quick Note', cat:'系统', hook:'Q = Quick Note 快速备忘录' },
+  { id:'g-up', layer:'globe', mods:['globe'], key:'Up', short:'最近 App', desc:'最近使用的 App', cat:'系统', hook:'↑ 向上拨动卡片 = 多任务切换' },
+
+  // Globe-Shift
+  { id:'gs-a', layer:'globe-shift', mods:['globe','shift'], key:'A', short:'App 资源库', desc:'显示或隐藏 App 资源库', cat:'系统', hook:'Globe+A 是程序坞，再加 Shift 展开全部 App 资源库' },
+
+  // Command
+  { id:'c-a', layer:'command', mods:['command'], key:'A', short:'全选', desc:'全选', cat:'编辑', hook:'A = All 全选' },
+  { id:'c-b', layer:'command', mods:['command'], key:'B', short:'粗体', desc:'粗体', cat:'编辑', hook:'B = Bold 粗体' },
+  { id:'c-c', layer:'command', mods:['command'], key:'C', short:'拷贝', desc:'拷贝', cat:'编辑', hook:'C = Copy 复制' },
+  { id:'c-i', layer:'command', mods:['command'], key:'I', short:'斜体', desc:'斜体', cat:'编辑', hook:'I = Italic 斜体' },
+  { id:'c-k', layer:'command', mods:['command'], key:'K', short:'链接', desc:'添加链接', cat:'编辑', hook:'K = linK 插入超链接' },
+  { id:'c-m', layer:'command', mods:['command'], key:'M', short:'最小化', desc:'最小化窗口', cat:'窗口', hook:'M = Minimize 最小化' },
+  { id:'c-n', layer:'command', mods:['command'], key:'N', short:'新建', desc:'新建：备忘录、提醒事项、无边记看板；Quick Note 已打开时新建笔记', cat:'App', hook:'N = New 新建' },
+  { id:'c-u', layer:'command', mods:['command'], key:'U', short:'下划线', desc:'下划线', cat:'编辑', hook:'U = Underline 下划线' },
+  { id:'c-v', layer:'command', mods:['command'], key:'V', short:'粘贴', desc:'粘贴', cat:'编辑', hook:'V = 就在 C 旁边的粘贴键' },
+  { id:'c-w', layer:'command', mods:['command'], key:'W', short:'关窗口', desc:'关闭窗口', cat:'窗口', hook:'W = Window 关闭当前窗口' },
+  { id:'c-x', layer:'command', mods:['command'], key:'X', short:'剪切', desc:'剪切', cat:'编辑', hook:'X = 剪刀形状，剪切' },
+  { id:'c-z', layer:'command', mods:['command'], key:'Z', short:'撤销', desc:'撤销', cat:'编辑', hook:'Z = 撤销上一步（加 Shift 为重做）' },
+  { id:'c-space', layer:'command', mods:['command'], key:'Space', short:'Spotlight 搜索', desc:'显示或隐藏 Spotlight', cat:'系统', hook:'最宽的空格键 = 全局搜索' },
+  { id:'c-tab', layer:'command', mods:['command'], key:'Tab', short:'切换 App', desc:'切换到最近使用的下一个 App', cat:'系统', hook:'Tab = 在最近打开的 App 间来回跳' },
+
+  // Command-Shift
+  { id:'cs-3', layer:'command-shift', mods:['command','shift'], key:'3', short:'截全屏', desc:'截取整个屏幕', cat:'截图', hook:'3 = 直接保存全屏截图（与 Mac 相同）' },
+  { id:'cs-4', layer:'command-shift', mods:['command','shift'], key:'4', short:'截图标记', desc:'截取整个屏幕并打开标记', cat:'截图', hook:'4 = 全屏截图后立即打开标注编辑' },
+  { id:'cs-z', layer:'command-shift', mods:['command','shift'], key:'Z', short:'重做', desc:'重做', cat:'编辑', hook:'撤销（⌘Z）的反向操作 = 加 Shift' },
+  { id:'cs-h', layer:'command-shift', mods:['command','shift'], key:'H', short:'已完成', desc:'提醒事项：显示已完成项目', cat:'提醒事项', hook:'H = History 历史已完成事项' },
+  { id:'cs-l', layer:'command-shift', mods:['command','shift'], key:'L', short:'清单', desc:'备忘录：清单', cat:'备忘录', hook:'L = List / Checklist 勾选清单' },
+  { id:'cs-n', layer:'command-shift', mods:['command','shift'], key:'N', short:'新列表', desc:'提醒事项：新建列表', cat:'提醒事项', hook:'N = New List（比 ⌘N 多一层）' },
+  { id:'cs-d', layer:'command-shift', mods:['command','shift'], key:'D', short:'复制看板', desc:'无边记：复制看板', cat:'无边记', hook:'D = Duplicate 复制看板' },
+  { id:'cs-b', layer:'command-shift', mods:['command','shift'], key:'B', short:'置底层', desc:'无边记：移到最底层', cat:'无边记', hook:'B = Back / Bottom 置于最底层' },
+  { id:'cs-7', layer:'command-shift', mods:['command','shift'], key:'7', short:'项目符号', desc:'备忘录：项目符号列表', cat:'备忘录', hook:'7 键上方是 &，记作「并列条目」' },
+
+  // Other Command
+  { id:'oc-s', layer:'other-command', mods:['control','command'], key:'S', short:'隐藏边栏', desc:'备忘录隐藏边栏', cat:'备忘录', modTag:'⌃⌘', hook:'⌃⌘S = Sidebar 侧边栏开关' },
+  { id:'oc-5', layer:'other-command', mods:['command'], key:'5', short:'分配给我', desc:'显示分配给你的提醒事项', cat:'提醒事项', modTag:'⌘', hook:'提醒事项列表第 5 个智能视图' },
+  { id:'oc-g', layer:'other-command', mods:['option','command'], key:'G', short:'编组', desc:'无边记编组', cat:'无边记', modTag:'⌥⌘', hook:'G = Group 编组' },
+
+  // Window arrows
+  { id:'w-left',  layer:'window', mods:['control','globe'], key:'Left',  short:'左半屏', desc:'当前窗口贴左半屏', cat:'窗口', req:'iPadOS 26+', snap:'left',   hook:'方向键指向哪边，窗口就贴到哪半屏' },
+  { id:'w-right', layer:'window', mods:['control','globe'], key:'Right', short:'右半屏', desc:'当前窗口贴右半屏', cat:'窗口', req:'iPadOS 26+', snap:'right',  hook:'方向键指向哪边，窗口就贴到哪半屏' },
+  { id:'w-up',    layer:'window', mods:['control','globe'], key:'Up',    short:'上半屏', desc:'当前窗口贴上半屏', cat:'窗口', req:'iPadOS 26+', snap:'top',    hook:'方向键指向哪边，窗口就贴到哪半屏' },
+  { id:'w-down',  layer:'window', mods:['control','globe'], key:'Down',  short:'下半屏', desc:'当前窗口贴下半屏', cat:'窗口', req:'iPadOS 26+', snap:'bottom', hook:'方向键指向哪边，窗口就贴到哪半屏' },
+
+  // FKA
+  { id:'f-h',     layer:'fka', mods:['globe'], key:'H',     short:'主屏幕',   desc:'主屏幕', cat:'完整键盘访问', modTag:'Fn', forceFn:true, hook:'H = Home 主屏幕' },
+  { id:'f-c',     layer:'fka', mods:['globe'], key:'C',     short:'控制中心', desc:'控制中心', cat:'完整键盘访问', modTag:'Fn', forceFn:true, hook:'C = Control Center' },
+  { id:'f-n',     layer:'fka', mods:['globe'], key:'N',     short:'通知中心', desc:'通知中心', cat:'完整键盘访问', modTag:'Fn', forceFn:true, hook:'N = Notification 通知中心（完整键盘访问模式下）' },
+  { id:'f-tabh',  layer:'fka', mods:['tab'],   key:'H',     short:'查看命令', desc:'查看命令；Tab / Shift-Tab：移动焦点', cat:'完整键盘访问', modTag:'Tab', forceFn:true, hook:'按住 Tab 加 H 呼出所有可用命令菜单；单按 Tab 切换焦点' },
+  { id:'f-space', layer:'fka', mods:[],        key:'Space', short:'激活项目', desc:'Space：激活所选项目', cat:'完整键盘访问', forceFn:true, hook:'像「确认点击」一样直接按空格键' },
+  { id:'f-up',    layer:'fka', mods:['globe'], key:'Up',    short:'App 切换', desc:'App 切换器', cat:'完整键盘访问', modTag:'Fn', forceFn:true, hook:'↑ 向上呼出 App 切换器' },
+];
+
+// Physical ANSI 60-unit grid layout
+const ROWS = [
+  [
+    { id:'esc', cap:'esc', span:5, fn:true, wide:true },
+    { id:'F1', cap:'F1', span:4, fn:true }, { id:'F2', cap:'F2', span:4, fn:true }, { id:'F3', cap:'F3', span:4, fn:true }, { id:'F4', cap:'F4', span:4, fn:true },
+    { id:'F5', cap:'F5', span:4, fn:true }, { id:'F6', cap:'F6', span:4, fn:true }, { id:'F7', cap:'F7', span:4, fn:true }, { id:'F8', cap:'F8', span:4, fn:true },
+    { id:'F9', cap:'F9', span:4, fn:true }, { id:'F10', cap:'F10', span:4, fn:true }, { id:'F11', cap:'F11', span:4, fn:true }, { id:'F12', cap:'F12', span:4, fn:true },
+    { id:'pwr', cap:'🔒', span:7, fn:true, wide:true },
+  ],
+  [
+    { id:'`', cap:'`', span:4 }, { id:'1', cap:'1', span:4 }, { id:'2', cap:'2', span:4 }, { id:'3', cap:'3', span:4 },
+    { id:'4', cap:'4', span:4 }, { id:'5', cap:'5', span:4 }, { id:'6', cap:'6', span:4 }, { id:'7', cap:'7', span:4 },
+    { id:'8', cap:'8', span:4 }, { id:'9', cap:'9', span:4 }, { id:'0', cap:'0', span:4 }, { id:'-', cap:'-', span:4 },
+    { id:'=', cap:'=', span:4 }, { id:'Delete', cap:'delete', sym:'⌫', span:8, wide:true },
+  ],
+  [
+    { id:'Tab', cap:'tab', sym:'⇥', span:6, wide:true, mod:'tab' },
+    { id:'Q', cap:'Q', span:4 }, { id:'W', cap:'W', span:4 }, { id:'E', cap:'E', span:4 }, { id:'R', cap:'R', span:4 },
+    { id:'T', cap:'T', span:4 }, { id:'Y', cap:'Y', span:4 }, { id:'U', cap:'U', span:4 }, { id:'I', cap:'I', span:4 },
+    { id:'O', cap:'O', span:4 }, { id:'P', cap:'P', span:4 }, { id:'[', cap:'[', span:4 }, { id:']', cap:']', span:4 },
+    { id:'\\', cap:'\\', span:6 },
+  ],
+  [
+    { id:'Caps', cap:'caps lock', span:7, wide:true },
+    { id:'A', cap:'A', span:4 }, { id:'S', cap:'S', span:4 }, { id:'D', cap:'D', span:4 }, { id:'F', cap:'F', span:4 },
+    { id:'G', cap:'G', span:4 }, { id:'H', cap:'H', span:4 }, { id:'J', cap:'J', span:4 }, { id:'K', cap:'K', span:4 },
+    { id:'L', cap:'L', span:4 }, { id:';', cap:';', span:4 }, { id:"'", cap:"'", span:4 },
+    { id:'Return', cap:'return', sym:'↩', span:9, wide:true },
+  ],
+  [
+    { id:'ShiftL', cap:'shift', sym:'⇧', span:9, wide:true, mod:'shift' },
+    { id:'Z', cap:'Z', span:4 }, { id:'X', cap:'X', span:4 }, { id:'C', cap:'C', span:4 }, { id:'V', cap:'V', span:4 },
+    { id:'B', cap:'B', span:4 }, { id:'N', cap:'N', span:4 }, { id:'M', cap:'M', span:4 }, { id:',', cap:',', span:4 },
+    { id:'.', cap:'.', span:4 }, { id:'/', cap:'/', span:4 },
+    { id:'ShiftR', cap:'shift', sym:'⇧', span:11, wide:true, mod:'shift' },
+  ],
+  [
+    { id:'Globe', cap:'Globe', sym:'🌐', span:5, wide:true, mod:'globe' },
+    { id:'Control', cap:'control', sym:'⌃', span:5, wide:true, mod:'control' },
+    { id:'OptionL', cap:'option', sym:'⌥', span:5, wide:true, mod:'option' },
+    { id:'CommandL', cap:'command', sym:'⌘', span:6, wide:true, mod:'command' },
+    { id:'Space', cap:'space', span:16, wide:true },
+    { id:'CommandR', cap:'command', sym:'⌘', span:6, wide:true, mod:'command' },
+    { id:'OptionR', cap:'option', sym:'⌥', span:5, wide:true, mod:'option' },
+    { id:'Left', cap:'←', span:4, arrow:true },
+    { id:'UpDown', type:'stack', span:4, items:[
+      { id:'Up', cap:'↑', arrow:true },
+      { id:'Down', cap:'↓', arrow:true },
+    ]},
+    { id:'Right', cap:'→', span:4, arrow:true },
+  ],
+];
+
+// State
+const state = {
+  mode: 'explore', // 'explore' | 'quiz'
+  layer: 'globe',
+  labelMode: 'globe', // 'globe' | 'fn'
+  search: '',
+  cat: '全部',
+  hoveredId: null,
+  selectedId: null,
+  // Quiz state
+  quizScope: 'all',
+  quizCurrent: null,
+  quizStreak: 0,
+  quizHintShown: false,
+  quizLocked: false,
+  mastered: new Set(JSON.parse(localStorage.getItem('ipad-kb-mastered') || '[]')),
+};
+
+const MOD_LABEL = {
+  globe: () => state.labelMode === 'fn' ? 'Fn' : '🌐 Globe',
+  shift: () => '⇧ Shift',
+  command: () => '⌘ Command',
+  control: () => '⌃ Control',
+  option: () => '⌥ Option',
+  tab: () => '⇥ Tab',
+};
+
+const KEY_DISPLAY = {
+  Up: '↑', Down: '↓', Left: '←', Right: '→', Space: 'Space', Tab: 'Tab',
+};
+
+function formatChordHTML(sc, useForceFn = false) {
+  const parts = [];
+  sc.mods.forEach(m => {
+    let txt = MOD_LABEL[m]();
+    if (m === 'globe' && (useForceFn || sc.forceFn)) txt = 'Fn';
+    parts.push(`<kbd class="is-mod">${txt}</kbd>`);
+  });
+  const keyTxt = KEY_DISPLAY[sc.key] || sc.key;
+  parts.push(`<kbd class="is-target">${keyTxt}</kbd>`);
+  return `<span class="chord">${parts.join('<span class="plus">+</span>')}</span>`;
 }
-document.querySelector('#layers').addEventListener('click', event => {
-  const btn = event.target.closest('button');
-  if (btn) show(btn.dataset.layer);
+
+function getLayerMeta(id) {
+  return LAYERS.find(l => l.id === id) || LAYERS[0];
+}
+
+function getFilteredShortcuts() {
+  const q = state.search.trim().toLowerCase();
+  if (q) {
+    return SHORTCUTS.filter(sc => {
+      const hay = [
+        sc.desc, sc.short, sc.cat, sc.key, sc.hook || '',
+        sc.mods.join(' '), getLayerMeta(sc.layer).name,
+        sc.key === 'Up' ? 'up 上' : '',
+        sc.key === 'Down' ? 'down 下' : '',
+        sc.key === 'Left' ? 'left 左' : '',
+        sc.key === 'Right' ? 'right 右' : '',
+        sc.mods.includes('globe') ? 'fn globe 地球' : '',
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+  return SHORTCUTS.filter(sc => sc.layer === state.layer && (state.cat === '全部' || sc.cat === state.cat));
+}
+
+// Render layer tabs
+function renderLayerTabs() {
+  const container = document.getElementById('layer-tabs');
+  container.innerHTML = '';
+  LAYERS.forEach(l => {
+    const count = SHORTCUTS.filter(s => s.layer === l.id).length;
+    const btn = document.createElement('button');
+    const isActive = !state.search.trim() && state.layer === l.id;
+    btn.className = 'layer-tab' + (isActive ? ' active' : '');
+    btn.dataset.layer = l.id;
+    let sym = l.sym;
+    if (state.labelMode === 'fn') sym = sym.replace(/🌐/g, 'Fn');
+    let name = l.name;
+    if (state.labelMode === 'fn') name = name.replace(/Globe/g, 'Fn');
+    btn.innerHTML = `<span class="sym">${sym}</span><span>${name}</span><span class="cnt">${count}</span>`;
+    btn.addEventListener('click', () => {
+      state.search = '';
+      document.getElementById('search').value = '';
+      document.getElementById('search-clear').classList.remove('visible');
+      state.layer = l.id;
+      state.cat = '全部';
+      state.selectedId = null;
+      state.hoveredId = null;
+      renderAll();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function renderCatChips() {
+  const box = document.getElementById('cat-chips');
+  if (state.search.trim()) {
+    box.innerHTML = '';
+    return;
+  }
+  const layerItems = SHORTCUTS.filter(s => s.layer === state.layer);
+  const cats = ['全部', ...new Set(layerItems.map(s => s.cat))];
+  if (cats.length <= 2) {
+    box.innerHTML = '';
+    return;
+  }
+  box.innerHTML = '';
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (state.cat === c ? ' active' : '');
+    b.textContent = c;
+    b.addEventListener('click', () => {
+      state.cat = c;
+      state.selectedId = null;
+      renderAll();
+    });
+    box.appendChild(b);
+  });
+}
+
+// Create a key button DOM element
+function createKeyEl(k, context) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'key';
+  btn.dataset.key = k.id;
+  if (k.span) btn.style.setProperty('--span', k.span);
+  if (k.fn) btn.classList.add('fn-row');
+  if (k.wide) btn.classList.add('is-wide');
+  if (k.arrow) btn.classList.add('is-arrow');
+  if (k.mod) btn.classList.add('is-mod-key');
+
+  let cap = k.cap;
+  let sym = k.sym || '';
+  if (k.id === 'Globe') {
+    if (state.labelMode === 'fn') { cap = 'fn'; sym = '🌐'; }
+    else { cap = 'globe'; sym = '🌐'; }
+  }
+
+  if (state.mode === 'explore') {
+    const matches = context.byKey.get(k.id) || [];
+    const activeSc = context.activeSc;
+    const isFocusedTarget = activeSc && activeSc.key === k.id;
+    const isActiveMod = k.mod && context.activeMods.has(k.mod);
+    const hasMatch = matches.length > 0;
+
+    if (hasMatch && !k.arrow && k.id !== 'Space' && k.id !== 'Tab') {
+      btn.classList.add('is-corner');
+    } else if (hasMatch && (k.id === 'Space' || k.id === 'Tab')) {
+      btn.classList.add('no-corner');
+    }
+
+    if (isActiveMod) btn.classList.add('state-mod');
+    if (isFocusedTarget) {
+      btn.classList.add('state-focused', 'clickable');
+    } else if (hasMatch) {
+      btn.classList.add('state-target', 'clickable');
+      if (activeSc && !isActiveMod) btn.classList.add('state-dim');
+    } else if (k.mod) {
+      btn.classList.add('clickable');
+    } else if (activeSc) {
+      btn.classList.add('state-dim');
+    }
+
+    // Build inner content
+    let inner = '';
+    if (sym && !hasMatch) inner += `<span class="k-sym">${sym}</span>`;
+    inner += `<span class="k-cap">${cap}</span>`;
+    if (hasMatch) {
+      const sc = isFocusedTarget ? activeSc : matches[0];
+      if (sc.modTag && !k.arrow && matches.length === 1) {
+        inner += `<span class="k-mod-tag">${sc.modTag}</span>`;
+      }
+      inner += `<span class="k-action">${matches.length > 1 ? `${sc.short}…` : sc.short}</span>`;
+      btn.title = matches.map(m => `${m.desc}`).join(' / ');
+      btn.addEventListener('mouseenter', () => { state.hoveredId = sc.id; updateSpotlightAndHighlights(); });
+      btn.addEventListener('mouseleave', () => { state.hoveredId = null; updateSpotlightAndHighlights(); });
+      btn.addEventListener('click', () => {
+        state.selectedId = (state.selectedId === sc.id) ? null : sc.id;
+        updateSpotlightAndHighlights();
+      });
+    } else if (k.mod) {
+      btn.title = `切换到包含 ${cap} 的快捷键层`;
+      btn.addEventListener('click', () => handleModifierKeyClick(k.mod));
+    }
+    btn.innerHTML = inner;
+  } else {
+    // Quiz mode
+    const q = state.quizCurrent;
+    if (q && state.quizHintShown) {
+      if (k.mod && q.mods.includes(k.mod)) btn.classList.add('quiz-hint');
+      if (k.id === q.key) btn.classList.add('quiz-hint');
+    }
+    btn.classList.add('clickable');
+    let inner = '';
+    if (sym) inner += `<span class="k-sym">${sym}</span>`;
+    inner += `<span class="k-cap">${cap}</span>`;
+    btn.innerHTML = inner;
+    btn.addEventListener('click', () => handleQuizKeyPress(k.id, k.mod));
+  }
+
+  return btn;
+}
+
+function handleModifierKeyClick(mod) {
+  state.search = '';
+  document.getElementById('search').value = '';
+  document.getElementById('search-clear').classList.remove('visible');
+  state.cat = '全部';
+  state.selectedId = null;
+  state.hoveredId = null;
+  if (mod === 'globe') {
+    state.layer = (state.layer === 'globe') ? 'globe-shift' : 'globe';
+  } else if (mod === 'command') {
+    state.layer = (state.layer === 'command') ? 'command-shift' : 'command';
+  } else if (mod === 'shift') {
+    if (state.layer === 'globe') state.layer = 'globe-shift';
+    else if (state.layer === 'globe-shift') state.layer = 'globe';
+    else if (state.layer === 'command') state.layer = 'command-shift';
+    else state.layer = 'command-shift';
+  } else if (mod === 'control') {
+    state.layer = 'window';
+  } else if (mod === 'option') {
+    state.layer = 'other-command';
+  } else if (mod === 'tab') {
+    state.layer = 'fka';
+  }
+  renderAll();
+}
+
+function getExploreContext() {
+  const list = getFilteredShortcuts();
+  const byKey = new Map();
+  list.forEach(sc => {
+    if (!byKey.has(sc.key)) byKey.set(sc.key, []);
+    byKey.get(sc.key).push(sc);
+  });
+  const activeId = state.hoveredId || state.selectedId;
+  const activeSc = activeId ? (SHORTCUTS.find(s => s.id === activeId) || null) : null;
+  let activeMods;
+  if (activeSc) {
+    activeMods = new Set(activeSc.mods);
+  } else if (!state.search.trim()) {
+    activeMods = new Set(getLayerMeta(state.layer).defaultMods);
+  } else {
+    activeMods = new Set();
+  }
+  return { list, byKey, activeSc, activeMods };
+}
+
+function renderKeyboard() {
+  const kb = document.getElementById('keyboard');
+  const context = getExploreContext();
+  kb.innerHTML = '';
+  ROWS.forEach(row => {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'kb-row';
+    row.forEach(item => {
+      if (item.type === 'stack') {
+        const stack = document.createElement('div');
+        stack.className = 'key arrow-stack';
+        stack.style.setProperty('--span', item.span);
+        item.items.forEach(sub => stack.appendChild(createKeyEl(sub, context)));
+        rowEl.appendChild(stack);
+      } else {
+        rowEl.appendChild(createKeyEl(item, context));
+      }
+    });
+    kb.appendChild(rowEl);
+  });
+}
+
+function renderSpotlight() {
+  const main = document.getElementById('spot-main');
+  const snapBox = document.getElementById('snap-preview');
+  const snapWin = document.getElementById('snap-win');
+
+  if (state.mode === 'quiz') {
+    const q = state.quizCurrent;
+    if (state.quizLocked && q) {
+      main.innerHTML = `
+        ${formatChordHTML(q)}
+        <div class="spot-text">
+          <div class="spot-title">${q.desc}</div>
+          <div class="spot-sub">${q.hook || ''}</div>
+        </div>
+      `;
+    } else {
+      main.innerHTML = `
+        <div class="spot-text">
+          <div class="spot-title">记忆提示</div>
+          <div class="spot-sub">点击键盘上的目标字母/方向键作答，或直接在实体键盘上按下。忘记时可点「显示提示」。</div>
+        </div>
+      `;
+    }
+    snapBox.style.display = 'none';
+    return;
+  }
+
+  const activeId = state.hoveredId || state.selectedId;
+  const sc = activeId ? SHORTCUTS.find(s => s.id === activeId) : null;
+
+  if (sc) {
+    const reqBadge = sc.req ? `<span class="badge req">${sc.req}</span>` : '';
+    const catBadge = `<span class="badge">${sc.cat}</span>`;
+    const hookBadge = sc.hook ? `<span class="badge hook">记忆：${sc.hook}</span>` : '';
+    main.innerHTML = `
+      ${formatChordHTML(sc)}
+      <div class="spot-text">
+        <div class="spot-title">${sc.desc} ${catBadge} ${reqBadge}</div>
+        <div class="spot-sub">${hookBadge}</div>
+      </div>
+    `;
+    if (sc.snap) {
+      snapBox.style.display = 'flex';
+      snapWin.className = 'snap-win ' + sc.snap;
+      snapWin.textContent = sc.short;
+    } else {
+      snapBox.style.display = 'none';
+    }
+  } else {
+    const layer = getLayerMeta(state.layer);
+    const list = getFilteredShortcuts();
+    if (state.search.trim()) {
+      main.innerHTML = `
+        <div class="spot-text">
+          <div class="spot-title">搜索 “${escapeHtml(state.search)}” 找到 ${list.length} 个快捷键</div>
+          <div class="spot-sub">悬停或点击键盘上的高亮键帽、或下方卡片查看完整按键组合与记忆口诀。</div>
+        </div>
+      `;
+      snapBox.style.display = 'none';
+    } else {
+      main.innerHTML = `
+        <div class="spot-text">
+          <div class="spot-title">当前层：${state.labelMode === 'fn' ? layer.name.replace(/Globe/g, 'Fn') : layer.name}（共 ${list.length} 个快捷键）</div>
+          <div class="spot-sub">把鼠标悬停在任意高亮键帽或下方卡片上，可查看记忆口诀并联动高亮需要按住的修饰键。</div>
+        </div>
+      `;
+      if (state.layer === 'window') {
+        snapBox.style.display = 'flex';
+        snapWin.className = 'snap-win full';
+        snapWin.textContent = '';
+      } else {
+        snapBox.style.display = 'none';
+      }
+    }
+  }
+}
+
+function renderList() {
+  const grid = document.getElementById('shortcut-grid');
+  const title = document.getElementById('list-title');
+  const list = getFilteredShortcuts();
+
+  if (state.search.trim()) {
+    title.textContent = `搜索结果（${list.length}）`;
+  } else {
+    const l = getLayerMeta(state.layer);
+    const name = state.labelMode === 'fn' ? l.name.replace(/Globe/g, 'Fn') : l.name;
+    title.textContent = `${name} 快捷键（${list.length}）`;
+  }
+
+  grid.innerHTML = '';
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state">没有找到匹配的快捷键。试试搜索「截图」「全屏」「窗口」或「主屏」。</div>`;
+    return;
+  }
+
+  const activeId = state.hoveredId || state.selectedId;
+  list.forEach(sc => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'sc-card' + (activeId === sc.id ? ' active' : '');
+    card.dataset.id = sc.id;
+    const isMastered = state.mastered.has(sc.id);
+    const layerTag = state.search.trim() ? `<span class="badge">${getLayerMeta(sc.layer).name}</span>` : `<span class="badge">${sc.cat}</span>`;
+    const masteredTag = isMastered ? `<span class="badge done">已掌握</span>` : '';
+    const reqTag = sc.req ? `<span class="badge req">${sc.req}</span>` : '';
+    card.innerHTML = `
+      <div class="sc-card-top">
+        ${formatChordHTML(sc)}
+        <span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">${masteredTag}${reqTag}${layerTag}</span>
+      </div>
+      <div class="sc-action">${sc.desc}</div>
+      ${sc.hook ? `<div class="sc-hook">💡 ${sc.hook}</div>` : ''}
+    `;
+    card.addEventListener('mouseenter', () => {
+      state.hoveredId = sc.id;
+      updateSpotlightAndHighlights();
+    });
+    card.addEventListener('mouseleave', () => {
+      state.hoveredId = null;
+      updateSpotlightAndHighlights();
+    });
+    card.addEventListener('click', () => {
+      state.selectedId = (state.selectedId === sc.id) ? null : sc.id;
+      updateSpotlightAndHighlights();
+    });
+    grid.appendChild(card);
+  });
+}
+
+// Fast visual sync without losing focus on inputs
+function updateSpotlightAndHighlights() {
+  renderKeyboard();
+  renderSpotlight();
+  const activeId = state.hoveredId || state.selectedId;
+  document.querySelectorAll('.sc-card').forEach(el => {
+    el.classList.toggle('active', el.dataset.id === activeId);
+  });
+}
+
+// Quiz logic
+function getQuizPool() {
+  if (state.quizScope === 'all') return SHORTCUTS;
+  return SHORTCUTS.filter(s => s.layer === state.quizScope);
+}
+
+function renderQuizScopeTabs() {
+  const box = document.getElementById('quiz-scope-tabs');
+  box.innerHTML = '';
+  const scopes = [
+    { id: 'all', label: '全部' },
+    { id: 'globe', label: state.labelMode === 'fn' ? 'Fn' : 'Globe' },
+    { id: 'command', label: 'Command' },
+    { id: 'command-shift', label: '⌘⇧' },
+    { id: 'window', label: '窗口' },
+    { id: 'fka', label: '完整键盘' },
+  ];
+  scopes.forEach(sc => {
+    const b = document.createElement('button');
+    b.className = 'layer-tab' + (state.quizScope === sc.id ? ' active' : '');
+    b.style.padding = '4px 10px';
+    b.style.fontSize = '12px';
+    b.textContent = sc.label;
+    b.addEventListener('click', () => {
+      state.quizScope = sc.id;
+      pickNextQuiz();
+      renderQuizScopeTabs();
+    });
+    box.appendChild(b);
+  });
+}
+
+function pickNextQuiz() {
+  const pool = getQuizPool();
+  const unmastered = pool.filter(s => !state.mastered.has(s.id));
+  const source = unmastered.length ? unmastered : pool;
+  let next = source[Math.floor(Math.random() * source.length)];
+  if (source.length > 1 && state.quizCurrent && next.id === state.quizCurrent.id) {
+    next = source[(source.indexOf(next) + 1) % source.length];
+  }
+  state.quizCurrent = next;
+  state.quizHintShown = false;
+  state.quizLocked = false;
+  renderQuizUI();
+  renderKeyboard();
+  renderSpotlight();
+}
+
+function renderQuizUI() {
+  const q = state.quizCurrent;
+  if (!q) return;
+  const pool = getQuizPool();
+  const masteredCount = pool.filter(s => state.mastered.has(s.id)).length;
+  document.getElementById('q-mastered').textContent = masteredCount;
+  document.getElementById('q-total').textContent = pool.length;
+  document.getElementById('q-streak').textContent = state.quizStreak;
+  document.getElementById('q-prompt').textContent = q.desc;
+
+  const modsHint = q.mods.length ? `修饰键：${q.mods.map(m => (m === 'globe' && q.forceFn) ? 'Fn' : MOD_LABEL[m]()).join(' + ')}` : '无需修饰键（直接按目标键）';
+  document.getElementById('q-meta').innerHTML = `
+    <span class="badge">${getLayerMeta(q.layer).name}</span>
+    <span class="badge">${modsHint}</span>
+    ${q.req ? `<span class="badge req">${q.req}</span>` : ''}
+  `;
+
+  const fb = document.getElementById('q-feedback');
+  if (!state.quizLocked) {
+    fb.className = 'quiz-feedback';
+    fb.innerHTML = '';
+  }
+}
+
+function handleQuizKeyPress(keyId, isMod) {
+  const q = state.quizCurrent;
+  if (!q || state.quizLocked) return;
+  if (isMod) return; // Ignore modifier-only clicks in quiz mode
+
+  const fb = document.getElementById('q-feedback');
+  const keyEl = document.querySelector(`.key[data-key="${CSS.escape(keyId)}"]`);
+
+  if (keyId === q.key) {
+    state.quizLocked = true;
+    state.quizStreak += 1;
+    state.mastered.add(q.id);
+    localStorage.setItem('ipad-kb-mastered', JSON.stringify([...state.mastered]));
+    if (keyEl) keyEl.classList.add('quiz-correct');
+    q.mods.forEach(m => {
+      const mEl = document.querySelector(`.key[data-key="${m === 'globe' ? 'Globe' : m === 'command' ? 'CommandL' : m === 'shift' ? 'ShiftL' : m === 'control' ? 'Control' : m === 'option' ? 'OptionL' : 'Tab'}"]`);
+      if (mEl) mEl.classList.add('quiz-correct');
+    });
+    fb.className = 'quiz-feedback show ok';
+    fb.innerHTML = `<span>✓ 答对了！${q.hook ? '记忆：' + q.hook : ''}</span><span>点击「下一题」或按 Enter 继续</span>`;
+    document.getElementById('q-streak').textContent = state.quizStreak;
+    document.getElementById('q-mastered').textContent = getQuizPool().filter(s => state.mastered.has(s.id)).length;
+    renderSpotlight();
+  } else {
+    state.quizStreak = 0;
+    document.getElementById('q-streak').textContent = 0;
+    if (keyEl) {
+      keyEl.classList.remove('quiz-wrong');
+      void keyEl.offsetWidth;
+      keyEl.classList.add('quiz-wrong');
+    }
+    fb.className = 'quiz-feedback show err';
+    fb.innerHTML = `<span>不是 ${KEY_DISPLAY[keyId] || keyId} 键，再试一次。${q.hook ? '提示：' + q.hook : ''}</span>`;
+  }
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+function renderAll() {
+  document.body.dataset.theme = state.search.trim() ? 'globe' : state.layer;
+  const isQuiz = state.mode === 'quiz';
+  document.getElementById('mode-explore').classList.toggle('active', !isQuiz);
+  document.getElementById('mode-explore').setAttribute('aria-selected', String(!isQuiz));
+  document.getElementById('mode-quiz').classList.toggle('active', isQuiz);
+  document.getElementById('mode-quiz').setAttribute('aria-selected', String(isQuiz));
+
+  document.getElementById('label-globe').classList.toggle('active', state.labelMode === 'globe');
+  document.getElementById('label-fn').classList.toggle('active', state.labelMode === 'fn');
+
+  document.getElementById('controls-bar').style.display = isQuiz ? 'none' : 'flex';
+  document.getElementById('list-section').style.display = isQuiz ? 'none' : 'block';
+  document.getElementById('quiz-panel').classList.toggle('active', isQuiz);
+
+  const lDesc = document.getElementById('layer-desc');
+  const stageHint = document.getElementById('stage-hint');
+  if (isQuiz) {
+    lDesc.innerHTML = '<strong>练习模式</strong> — 根据题目在键盘上找到正确的动作键（已记录掌握进度到本地）。';
+    stageHint.innerHTML = '<span class="swatch"><i style="background:var(--warn-soft);border:1px solid var(--warn);"></i>提示按键</span><span class="swatch"><i style="background:var(--good);border:1px solid hsl(154,62%,24%);"></i>回答正确</span><span class="swatch"><i style="background:var(--bad-soft);border:1px solid var(--bad);"></i>按错了</span>';
+    renderQuizScopeTabs();
+    if (!state.quizCurrent) pickNextQuiz();
+    else renderQuizUI();
+  } else {
+    lDesc.innerHTML = state.search.trim()
+      ? `正在跨所有分层搜索 <strong>“${escapeHtml(state.search)}”</strong>`
+      : getLayerMeta(state.layer).desc;
+    stageHint.innerHTML = '<span class="swatch"><i class="sw-mod"></i>按住的修饰键</span><span class="swatch"><i class="sw-act"></i>动作键（悬停查看）</span><span class="swatch"><i class="sw-cur"></i>点击键盘修饰键可切层</span>';
+    renderLayerTabs();
+    renderCatChips();
+    renderList();
+  }
+  renderKeyboard();
+  renderSpotlight();
+}
+
+// Event bindings
+document.getElementById('mode-explore').addEventListener('click', () => { state.mode = 'explore'; renderAll(); });
+document.getElementById('mode-quiz').addEventListener('click', () => { state.mode = 'quiz'; renderAll(); });
+document.getElementById('label-globe').addEventListener('click', () => { state.labelMode = 'globe'; renderAll(); });
+document.getElementById('label-fn').addEventListener('click', () => { state.labelMode = 'fn'; renderAll(); });
+
+const searchInput = document.getElementById('search');
+const searchClear = document.getElementById('search-clear');
+searchInput.addEventListener('input', () => {
+  state.search = searchInput.value;
+  state.selectedId = null;
+  state.hoveredId = null;
+  searchClear.classList.toggle('visible', !!state.search.trim());
+  renderAll();
 });
-show('globe');
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  state.search = '';
+  searchClear.classList.remove('visible');
+  renderAll();
+  searchInput.focus();
+});
+
+document.getElementById('q-hint').addEventListener('click', () => {
+  state.quizHintShown = true;
+  const q = state.quizCurrent;
+  const fb = document.getElementById('q-feedback');
+  fb.className = 'quiz-feedback show hint';
+  fb.innerHTML = `<span>已高亮提示：按 <strong>${q.mods.map(m => MOD_LABEL[m]()).join(' + ')}${q.mods.length ? ' + ' : ''}${KEY_DISPLAY[q.key] || q.key}</strong>。${q.hook ? '口诀：' + q.hook : ''}</span>`;
+  renderKeyboard();
+});
+document.getElementById('q-next').addEventListener('click', () => pickNextQuiz());
+
+// Physical keyboard support (focus search with '/', quiz answer with real keys)
+window.addEventListener('keydown', e => {
+  if (document.activeElement === searchInput) {
+    if (e.key === 'Escape') { searchInput.blur(); }
+    return;
+  }
+  if (state.mode === 'explore' && e.key === '/') {
+    e.preventDefault();
+    searchInput.focus();
+    return;
+  }
+  if (state.mode === 'quiz') {
+    if (state.quizLocked && e.key === 'Enter') {
+      e.preventDefault();
+      pickNextQuiz();
+      return;
+    }
+    const map = { ArrowUp:'Up', ArrowDown:'Down', ArrowLeft:'Left', ArrowRight:'Right', ' ':'Space', Tab:'Tab' };
+    const mapped = map[e.key] || (e.key.length === 1 ? e.key.toUpperCase() : null);
+    if (mapped && !['META','CONTROL','ALT','SHIFT'].includes(mapped)) {
+      if (mapped === 'Space' || mapped === 'Tab' || mapped.startsWith('Up') || mapped.startsWith('Down') || mapped.startsWith('Left') || mapped.startsWith('Right')) {
+        e.preventDefault();
+      }
+      handleQuizKeyPress(mapped, false);
+    }
+  }
+});
+
+renderAll();
 </script>
 </body>
 </html>
